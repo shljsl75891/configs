@@ -9,15 +9,15 @@ export interface Todo {
 
 const MARKS: Record<Status, string> = { pending: " ", in_progress: "~", completed: "x", cancelled: "-" };
 
-/** Return a clean copy of a new list, or throw so the agent sees why the call failed. */
+/** Return a clean copy of a new list. Only the last in_progress item stays in_progress. Throw on empty content so the agent sees why the call failed. */
 export function checkTodos(todos: readonly Todo[]): Todo[] {
 	const clean = todos.map((todo) => {
 		const content = todo.content.trim();
 		if (!content) throw new Error("Todo content must not be empty");
 		return { content, status: todo.status };
 	});
-	if (clean.filter((todo) => todo.status === "in_progress").length > 1) throw new Error("Only one in_progress item is allowed");
-	return clean;
+	const last = clean.findLastIndex((todo) => todo.status === "in_progress");
+	return clean.map((todo, i) => (todo.status === "in_progress" && i !== last ? { ...todo, status: "pending" } : todo));
 }
 
 export const hasInProgress = (todos: readonly Todo[]): boolean => todos.some((todo) => todo.status === "in_progress");
