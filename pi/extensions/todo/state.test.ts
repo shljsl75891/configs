@@ -22,14 +22,14 @@ describe("checkTodos", () => {
 		assert.throws(() => checkTodos([{ content: "  ", status: "pending" }]), /empty/);
 	});
 
-	it("rejects two in_progress items", () => {
-		assert.throws(
-			() =>
-				checkTodos([
-					{ content: "a", status: "in_progress" },
-					{ content: "b", status: "in_progress" },
-				]),
-			/one in_progress/,
+	it("keeps only the last in_progress item and sets the others to pending", () => {
+		assert.deepEqual(
+			checkTodos([
+				{ content: "a", status: "in_progress" },
+				{ content: "b", status: "in_progress" },
+				{ content: "c", status: "in_progress" },
+			]).map((todo) => todo.status),
+			["pending", "pending", "in_progress"],
 		);
 	});
 });
