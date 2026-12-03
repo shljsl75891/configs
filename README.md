@@ -187,6 +187,98 @@ Some extensions in `pi/extensions/` have `*.test.ts` files. They use the Node te
 node --test pi/extensions/question-tool/*.test.ts
 ```
 
+## GTA San Andreas (optional)
+
+This runs GTA SA 1.0 US with the MixMods Essentials Pack on Wayland. It uses `umu-run` and GE-Proton, so it needs no Steam. I did not publish the game files. Put your own copy of the game archive and the [Essentials Pack](https://www.mixmods.com.br/2019/06/sa-essentials-pack/) zip in `~/Games`.
+
+### 1. Install packages
+
+The game is a 32-bit program. DXVK fails to create a Vulkan instance without the i386 Vulkan libraries. The symptom is a black screen that blinks once and closes. Steam used to pull these in, so they are easy to lose when you remove Steam.
+
+```bash
+sudo dpkg --add-architecture i386
+sudo apt update
+sudo apt install mesa-vulkan-drivers:i386 libvulkan1:i386 libgl1-mesa-dri:i386 \
+  7zip unshield clamav
+```
+
+### 2. Build the game folder
+
+The MixMods archive is a 7z file with the password `mixmods.com.br`. It holds an InstallShield installer, not a ready game folder. `unshield` unpacks the installer without Wine.
+
+1. Extract the 7z with `7z x`, then run `unshield x` on the `data1.cab` file inside it.
+2. Copy the unpacked `anim`, `audio`, `data`, `models`, `movies`, `text` folders and the DLLs from `Root_Data` into `~/Games/GTA-SA-game`. Also copy the `audio` folder from the 7z.
+3. Unzip the Essentials Pack over `~/Games/GTA-SA-game`. It replaces `gta_sa.exe` with the 1.0 US build. That build already has the 4 GB patch.
+4. Delete the Windows-only files:
+
+```bash
+cd ~/Games/GTA-SA-game
+rm -r 'modloader/_ESSENTIALS/RunDLL32 Fix' modloader/_ESSENTIALS/RepairGTA
+find . -name '_noDEP.asi' -delete
+```
+
+5. Check the sizes. Any other value means a wrong version, and the mods will crash.
+
+```bash
+stat -c '%s %n' gta_sa.exe data/script/main.scm data/script/script.img
+# 14383616 gta_sa.exe
+# 3079599  data/script/main.scm
+# 581632   data/script/script.img
+clamscan -r .
+```
+
+### 3. Install umu-run and GE-Proton
+
+Get `umu-run` (the zipapp) from the [umu-launcher releases](https://github.com/Open-Wine-Components/umu-launcher/releases). Put it in `~/.local/bin` and run `chmod +x` on it.
+
+Get GE-Proton from the [GE-Proton releases](https://github.com/GloriousEggroll/proton-ge-custom/releases). Download the `-x86_64.tar.gz` file and its `.sha512sum` file. The latest asset can be the aarch64 build, so check the name. Run `sha512sum -c` on the file, then:
+
+```bash
+tar -xf GE-Proton11-16-x86_64.tar.gz -C ~/Games
+```
+
+### 4. Add the launcher
+
+Put this in `~/Games/GTA-SA-game/play.sh` and run `chmod +x` on it.
+
+```sh
+#!/bin/sh
+cd "$(dirname "$(readlink -f "$0")")" || exit 1
+export WINEPREFIX="$HOME/Games/prefix" PROTONPATH="$HOME/Games/GE-Proton11-16" GAMEID=umu-12120 \
+       WINEDLLOVERRIDES="vorbisFile,vorbisHooked=n,b" DXVK_FRAME_RATE=60
+exec "$HOME/.local/bin/umu-run" gta_sa.exe
+```
+
+- `WINEDLLOVERRIDES` loads the ASI loader that the mods need.
+- `DXVK_FRAME_RATE=60` caps the frame rate.
+- Do not set `PROTON_ENABLE_WAYLAND=1`. The intro videos start minimized with it.
+- `wmenu-run` (`Super+r`) lists only programs on `$PATH`, so add a link. It does not read `.desktop` files.
+
+```bash
+ln -sf ~/Games/GTA-SA-game/play.sh ~/.local/bin/gta-sa
+```
+
+For other launchers, add `~/.local/share/applications/gta-sa.desktop`:
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=GTA San Andreas
+Exec=/home/<user>/Games/GTA-SA-game/play.sh
+Path=/home/<user>/Games/GTA-SA-game
+Categories=Game;
+Terminal=false
+```
+
+The first run creates `~/Games/prefix` and downloads the Steam Linux Runtime. That takes a few minutes.
+
+### Troubleshooting
+
+- Black screen blinks and the game closes: install the i386 Vulkan libraries from step 1. Run `PROTON_LOG=1 PROTON_LOG_DIR=/tmp ~/Games/GTA-SA-game/play.sh`, then search `/tmp/steam-*.log` for `Failed to create Vulkan instance`.
+- Crash at start after you add mods: delete the ModLoader cache and `gta_sa.set`.
+- Artifacts on Intel graphics: put `d3d9.ffUbershaderVS = False` and `d3d9.ffUbershaderPS = False` in a `dxvk.conf` and set `DXVK_CONFIG_FILE` to it.
+- Saves are in `~/Games/prefix/drive_c/users/steamuser/Documents/GTA San Andreas User Files/`. Back them up.
+
 ## Screenshots
 
 ![](assets/2026-11-14-07-56-30.png)
