@@ -245,12 +245,16 @@ Put this in `~/Games/GTA-SA-game/play.sh` and run `chmod +x` on it.
 #!/bin/sh
 cd "$(dirname "$(readlink -f "$0")")" || exit 1
 export WINEPREFIX="$HOME/Games/prefix" PROTONPATH="$HOME/Games/GE-Proton11-16" GAMEID=umu-12120 \
-       WINEDLLOVERRIDES="vorbisFile,vorbisHooked=n,b" DXVK_FRAME_RATE=60
+       WINEDLLOVERRIDES="vorbisFile,vorbisHooked=n,b" DXVK_FRAME_RATE=60 \
+       DXVK_CONFIG_FILE="$PWD/dxvk.conf"
 exec "$HOME/.local/bin/umu-run" gta_sa.exe
 ```
 
+Create `~/Games/GTA-SA-game/dxvk.conf` with the two Intel lines from Troubleshooting. DXVK ignores a missing file.
+
 - `WINEDLLOVERRIDES` loads the ASI loader that the mods need.
 - `DXVK_FRAME_RATE=60` caps the frame rate.
+- `DXVK_CONFIG_FILE` points to the Intel fix file from Troubleshooting.
 - Do not set `PROTON_ENABLE_WAYLAND=1`. The intro videos start minimized with it.
 - `wmenu-run` (`Super+r`) lists only programs on `$PATH`, so add a link. It does not read `.desktop` files.
 
