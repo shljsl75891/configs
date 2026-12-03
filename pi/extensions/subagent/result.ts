@@ -1,9 +1,13 @@
+import type { Usage } from "@earendil-works/pi-ai";
+
 /** Wire format written by marker-extension.ts and parsed by index.ts. One owner; import this in both. */
 export interface SubagentResult {
 	status: "ok" | "error";
 	output: string;
-	/** Passed through untouched, so the shape is not this tool's to claim. */
-	usage?: unknown;
+	/** Total usage of the child's whole run, with the model of its last reply. */
+	usage?: Usage;
+	provider?: string;
+	model?: string;
 	stopReason?: string;
 	errorMessage?: string;
 }

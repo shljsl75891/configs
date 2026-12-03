@@ -11,8 +11,8 @@
  */
 
 import * as fs from "node:fs";
-import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
-import type { AssistantMessage, UserMessage } from "@earendil-works/pi-ai";
+import type { ExtensionAPI, ExtensionContext, SessionEntry } from "@earendil-works/pi-coding-agent";
+import type { AssistantMessage, Usage, UserMessage } from "@earendil-works/pi-ai";
 /**
  * Static, not dynamic: only pi's extension loader can resolve pi-tui for a
  * sibling extension, so an `import()` at runtime would always fail.
@@ -70,6 +70,26 @@ function collectOutput(messages: readonly AssistantOrUser[], final: AssistantMes
 	return kept.map((m) => textOf(m.content)).filter(Boolean).join(SEGMENT_SEPARATOR);
 }
 
+/** Sums usage of the whole run: every assistant message and every usage entry (nested subagents). */
+function sumUsage(entries: readonly SessionEntry[]): Usage {
+	const total: Usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0, cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 } };
+	for (const e of entries) {
+		const u = e.type === "usage" ? e.usage : e.type === "message" && e.message.role === "assistant" ? e.message.usage : undefined;
+		if (!u) continue;
+		total.input += u.input;
+		total.output += u.output;
+		total.cacheRead += u.cacheRead;
+		total.cacheWrite += u.cacheWrite;
+		total.totalTokens += u.totalTokens;
+		total.cost.input += u.cost.input;
+		total.cost.output += u.cost.output;
+		total.cost.cacheRead += u.cost.cacheRead;
+		total.cost.cacheWrite += u.cost.cacheWrite;
+		total.cost.total += u.cost.total;
+	}
+	return total;
+}
+
 function collectResult(ctx: ExtensionContext): SubagentResult {
 	const messages = ctx.sessionManager
 		.getEntries()
@@ -83,7 +103,9 @@ function collectResult(ctx: ExtensionContext): SubagentResult {
 	return {
 		status: isError ? "error" : "ok",
 		output: output || "(no output)",
-		usage: message.usage,
+		usage: sumUsage(ctx.sessionManager.getEntries()),
+		provider: message.provider,
+		model: message.model,
 		stopReason: message.stopReason,
 		errorMessage: message.errorMessage,
 	};

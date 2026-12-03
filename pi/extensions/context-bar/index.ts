@@ -233,7 +233,7 @@ function renderRight({
 	const costStr = rate !== null ? ` ₹${(costUsd * rate).toFixed(2)}` : "";
 
 	return (
-		theme.fg(sev, `${tokStr}/${winStr}`) + theme.fg("dim", ` (${pctStr})`) + (costStr ? theme.fg("dim", costStr) : "")
+		theme.fg(sev, `${tokStr}/${winStr}`) + theme.fg("dim", ` (${pctStr})`) + (costStr ? theme.fg("muted", costStr) : "")
 	);
 }
 

@@ -53,13 +53,13 @@ export function toRunResult(
 			return { ...base, status: "timeout", output: "", errorMessage: `Timed out: no activity for ${ctx.timeoutMs}ms (or the hard cap was hit). The window may still be running; check it.${ctx.lateReport ? " Its report arrives later as a follow-up message." : ""}` };
 
 		case "result": {
-			const { status, output, usage, stopReason, errorMessage } = outcome.result;
+			const { status, output, usage, provider, model, stopReason, errorMessage } = outcome.result;
 			if (status === "ok") {
 				// The orchestrator closes the window on success; a hint pointing at it would mislead.
 				const { windowId: _closed, ...withoutWindow } = base;
-				return { ...withoutWindow, status, output, usage, stopReason };
+				return { ...withoutWindow, status, output, usage, provider, model, stopReason };
 			}
-			return { ...base, status, output, usage, stopReason, errorMessage: errorMessage ?? "Agent failed." };
+			return { ...base, status, output, usage, provider, model, stopReason, errorMessage: errorMessage ?? "Agent failed." };
 		}
 	}
 }

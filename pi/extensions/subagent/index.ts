@@ -152,6 +152,7 @@ async function runSubagent({
 				.then(async (late) => {
 					if (late.kind !== "result") return;
 					const lateRun = toRunResult(late, base, { resultFile, timeoutMs });
+					recordUsage(pi, lateRun);
 					if (lateRun.status === "ok") await killTmuxWindow(pi, windowId);
 					onLateResult(lateRun);
 				})
@@ -159,6 +160,7 @@ async function runSubagent({
 				.finally(() => fs.rm(tmpDir, { recursive: true, force: true }, () => {}));
 		}
 		const result = toRunResult(outcome, base, { resultFile, timeoutMs, lateReport });
+		recordUsage(pi, result);
 		if (closeWindow) await killTmuxWindow(pi, windowId);
 		return result;
 	} finally {
@@ -199,6 +201,16 @@ const SubagentParams = Type.Object({
 const STALE_TMP_DIR_AGE_MS = MAX_TIMEOUT_MS * 2;
 
 /** Delete temp dirs from previous runs that are both old enough and have no living tmux window. */
+/** Counts the child's spend in the parent session. The footer shows it apart from the main cost. */
+function recordUsage(pi: ExtensionAPI, r: RunResult): void {
+	if (!r.usage || !r.provider || !r.model) return;
+	try {
+		pi.appendUsage({ kind: "subagent", provider: r.provider, model: r.model, usage: r.usage, note: r.agent });
+	} catch {
+		// Stale extension instance after /new or reload: the session no longer exists.
+	}
+}
+
 async function sweepStaleTempDirs(pi: ExtensionAPI): Promise<void> {
 	try {
 		const prefix = "pi-tmux-subagent-";
