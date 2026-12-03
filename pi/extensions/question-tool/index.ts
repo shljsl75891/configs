@@ -1,8 +1,8 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Text } from "@earendil-works/pi-tui";
 import { Type } from "typebox";
-import { askQuestions, CUSTOM_LABEL } from "./prompt.ts";
-import { RECOMMENDED_BADGE, type QuestionSpec, splitLabel } from "./state.ts";
+import { askQuestions } from "./prompt.ts";
+import type { QuestionSpec } from "./state.ts";
 
 export interface QuestionDetails {
 	headers: string[];
@@ -85,13 +85,6 @@ export default function question(pi: ExtensionAPI) {
 			);
 			let text = theme.fg("toolTitle", theme.bold("question "));
 			text += theme.fg("muted", questions.map((q) => q.header).join(" • "));
-			for (const q of questions) {
-				const labels = [...q.options.map((o) => splitLabel(o?.label ?? "")), { text: CUSTOM_LABEL, recommended: false }].map(
-					(o, i) => `${i + 1}. ${o.text}${o.recommended ? ` ${RECOMMENDED_BADGE}` : ""}`,
-				);
-				text += `\n${theme.fg("muted", `  ${q.question}`)}`;
-				text += `\n${theme.fg("dim", `    ${labels.join(", ")}`)}`;
-			}
 			return new Text(text, 0, 0);
 		},
 
