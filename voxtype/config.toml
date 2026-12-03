@@ -1,0 +1,23 @@
+state_file = "auto"
+
+# Use sway keybinds instead of the built-in evdev hotkey.
+[hotkey]
+enabled = false
+
+# voxtype appends /v1/audio/transcriptions to remote_endpoint.
+# The API key comes from VOXTYPE_WHISPER_API_KEY (systemd drop-in).
+[whisper]
+mode = "remote"
+remote_endpoint = "https://api.groq.com/openai"
+remote_model = "whisper-large-v3-turbo"
+language = "en"
+
+[output]
+mode = "type"
+driver_order = ["wtype"]
+
+[output.notification]
+on_recording_start = false
+on_recording_stop = false
+on_transcription = false
+on_no_speech = false

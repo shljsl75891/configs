@@ -56,7 +56,7 @@ ln -sfn ~/personal/configs/sway    ~/.config/sway
 ln -sfn ~/personal/configs/waybar  ~/.config/waybar
 ln -sfn ~/personal/configs/mako    ~/.config/mako
 ln -sfn ~/personal/configs/qt5ct   ~/.config/qt5ct
-ln -sfn ~/personal/configs/hyprvoice ~/.config/hyprvoice
+ln -sfn ~/personal/configs/voxtype ~/.config/voxtype
 ln -sfn ~/personal/configs/xdg-desktop-portal     ~/.config/xdg-desktop-portal
 ln -sfn ~/personal/configs/xdg-desktop-portal-wlr ~/.config/xdg-desktop-portal-wlr
 
@@ -118,53 +118,52 @@ Window sharing in Google Meet works in Brave with xdpw 0.8.2.
 - xdpw shows a `wmenu` list at the bottom of the screen to pick a window or monitor. `sway/scripts/menu.sh` sets the colours.
 - Chromium-based browsers ask the portal twice for each share: first for a preview, then for the real stream. xdpw cannot remember a window. So `sway/scripts/xdpw-chooser.sh` repeats your last pick once within 60 seconds, and you see the menu once.
 
-## Voice dictation (hyprvoice)
+## Voice dictation (voxtype)
 
-[hyprvoice](https://github.com/leonardotrapani/hyprvoice) sends your speech to Groq (whisper-large-v3-turbo). It types the text with `wtype`.
+[voxtype](https://github.com/peteonrails/voxtype) sends your speech to Groq (whisper-large-v3-turbo). It types the text with `wtype`.
 
 Set it up once on a fresh machine:
 
 ```bash
-# 1. Install the binary
+# 1. Install the binary (avx2 build; use `baseline` on older CPUs) and audio support
 mkdir -p ~/.local/bin
-wget -O ~/.local/bin/hyprvoice \
-  https://github.com/leonardotrapani/hyprvoice/releases/download/v1.0.2/hyprvoice-linux-x86_64
-chmod +x ~/.local/bin/hyprvoice
+wget -O ~/.local/bin/voxtype \
+  https://github.com/peteonrails/voxtype/releases/download/v1.3.2/voxtype-1.3.2-linux-x86_64-avx2
+chmod +x ~/.local/bin/voxtype
+sudo apt install wtype wl-clipboard pipewire-alsa
 
 # 2. Install the systemd user service
 mkdir -p ~/.config/systemd/user
-cat > ~/.config/systemd/user/hyprvoice.service << 'EOF'
+cat > ~/.config/systemd/user/voxtype.service << 'EOF'
 [Unit]
-Description=hyprvoice voice-to-text daemon
+Description=voxtype voice-to-text daemon
 After=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=%h/.local/bin/hyprvoice serve
+ExecStart=%h/.local/bin/voxtype daemon
 Restart=on-failure
 RestartSec=3
 PassEnvironment=XDG_RUNTIME_DIR WAYLAND_DISPLAY
 
-StandardOutput=journal
-StandardError=journal
 
 [Install]
 WantedBy=default.target
 EOF
 
 # 3. Give the service your Groq API key (console.groq.com)
-mkdir -p ~/.config/systemd/user/hyprvoice.service.d
-cat > ~/.config/systemd/user/hyprvoice.service.d/env.conf << 'EOF'
+mkdir -p ~/.config/systemd/user/voxtype.service.d
+cat > ~/.config/systemd/user/voxtype.service.d/env.conf << 'EOF'
 [Service]
-Environment=GROQ_API_KEY=<your-key-here>
+Environment=VOXTYPE_WHISPER_API_KEY=<your-key-here>
 EOF
 
 # 4. Enable and start
 systemctl --user daemon-reload
-systemctl --user enable --now hyprvoice
+systemctl --user enable --now voxtype
 ```
 
-The config is `~/.config/hyprvoice/config.toml`, with `[injection] backends = ["wtype"]`. At each sway start, `sway/config` (line 11) imports `WAYLAND_DISPLAY` and `SWAYSOCK` into the systemd user manager and restarts hyprvoice. Without the import, wtype fails with "WAYLAND_DISPLAY not set".
+The config is `~/.config/voxtype/config.toml`, with `[output] driver_order = ["wtype"]`. At each sway start, `sway/config` (line 11) imports `WAYLAND_DISPLAY` and `SWAYSOCK` into the systemd user manager and restarts voxtype. Without the import, wtype fails with "WAYLAND_DISPLAY not set".
 
 Keys:
 
