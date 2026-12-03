@@ -272,11 +272,38 @@ Terminal=false
 
 The first run creates `~/Games/prefix` and downloads the Steam Linux Runtime. That takes a few minutes.
 
+### 5. Install the extra mods
+
+The Essentials Pack does not include these. I download each from its MixMods page into `~/Games/mods`, run `clamscan` on it, and test the game after each one. The sharemods links sit behind a Cloudflare check, so use a browser. Unpack with `7z x` or `unzip`. The MixSets zip has the password `mixmods.com.br`.
+
+| Mod | Page | Where it goes |
+|---|---|---|
+| SkyGfx v4.2b (official, not "Extended") | https://www.mixmods.com.br/2024/03/sa-skygfx/ | `modloader/SkyGfx` |
+| Project2DFX v4.4 (mixmods build) | https://www.mixmods.com.br/2020/02/sa-project2dfx/ | `modloader/Project2DFX` and `modloader/Open Limit Adjuster` |
+| Improved Fastloader | https://www.mixmods.com.br/2014/02/improved-fastloader-by-link2012.html | `imfast.asi` and `imfast.ini` in the game root, not in `modloader/` |
+| Improved Streaming (PC zip, `EN` folder) | https://www.mixmods.com.br/2026/02/improved-streaming/ | `modloader/Improved Streaming` |
+| portablegta | http://www.mixmods.com.br/2018/07/portablegta-change-saves-folder.html | `modloader/PortableGTA` |
+| MixSets | https://www.mixmods.com.br/2019/08/mod-mixsets.html | `modloader/MixSets` |
+| Proper Fixes (about 500 MB, 1.5 GB unpacked) | https://www.mixmods.com.br/2022/03/sa-proper-fixes/ | `modloader/Proper Fixes` |
+| GPS Redux v1.5 (single player) | https://www.mixmods.com.br/2022/10/sa-gps-redux/ | `modloader/GPS Redux` |
+
+Notes:
+
+- Project2DFX already contains Open Limit Adjuster. Do not install a second copy.
+- SkyGfx must use `buildingPipe=PS2`, which is the default. Proper Fixes needs it.
+- portablegta moves saves and settings to `~/Games/GTA-SA-game/userfiles`. Copy your old `GTA San Andreas User Files` from the prefix into that folder before the first run.
+- Improved Fastloader loads your last save on start. Hold Ctrl at start to see the menu.
+- In `modloader/MixSets/MixSets.ini` I use the "Fixes (DEFAULT)" file and set `FPSlimit = -1`. Framerate Vigilante (`FPSlimit = 60`) and `DXVK_FRAME_RATE=60` already cap the frame rate.
+- I lowered these lines in `modloader/Project2DFX/SALodLights.ini` to stop stutter when I turn the camera: `LODObjectsDrawDistance = 800.0`, `GenericObjectsDrawDistance = 1.0`, `VegetationDrawDistance = 1.0`.
+- In `modloader/GPS Redux/SA.GPS.CONF.ini` I set `displayDistance = 1`. Set a waypoint on the pause-menu map to see the route line on the minimap.
+- The SkyGfx orange filter is the PS2 look. Set `colorFilter=PC` in `modloader/SkyGfx/skygfx1.ini` for normal colours. Press F11 in game to reload it.
+- For a game folder backup, run `tar -cf - GTA-SA-game | zstd -3 -T0 -o GTA-SA-game.backup.tar.zst` in `~/Games`.
+
 ### Troubleshooting
 
 - Black screen blinks and the game closes: install the i386 Vulkan libraries from step 1. Run `PROTON_LOG=1 PROTON_LOG_DIR=/tmp ~/Games/GTA-SA-game/play.sh`, then search `/tmp/steam-*.log` for `Failed to create Vulkan instance`.
 - Crash at start after you add mods: delete the ModLoader cache and `gta_sa.set`.
-- Artifacts on Intel graphics: put `d3d9.ffUbershaderVS = False` and `d3d9.ffUbershaderPS = False` in a `dxvk.conf` and set `DXVK_CONFIG_FILE` to it.
+- Artifacts on Intel graphics, such as noisy patches on tree leaves: put `d3d9.ffUbershaderVS = False` and `d3d9.ffUbershaderPS = False` in `~/Games/GTA-SA-game/dxvk.conf` and add `DXVK_CONFIG_FILE="$PWD/dxvk.conf"` to the `export` line in `play.sh`.
 - Saves are in `~/Games/prefix/drive_c/users/steamuser/Documents/GTA San Andreas User Files/`. Back them up.
 
 ## Screenshots
