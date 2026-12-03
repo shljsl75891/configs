@@ -9,7 +9,7 @@ set $scripts $HOME/.config/sway/scripts
 # ─── Autostart ────────────────────────────────────────────────────────────────
 exec_always dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 exec_always systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK && systemctl --user restart voxtype
-exec swaybg -m fill -i "$(find $HOME/gitprojects/wallpapers -maxdepth 1 -name '*.jpg' | shuf -n1)"
+exec swaybg -m fill -i "$(find $HOME/personal/wallpapers -maxdepth 1 \( -name '*.jpg' -o -name '*.png' \) | shuf -n1)"
 exec nm-applet --indicator
 exec blueman-applet
 exec copyq
