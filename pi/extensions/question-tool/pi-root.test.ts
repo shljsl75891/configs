@@ -1,24 +1,18 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { describe, it } from "node:test";
 import { findPiRoot } from "./pi-root.ts";
 
 describe("findPiRoot", () => {
-	const cli = (() => {
-		try {
-			return execFileSync("which", ["pi"], { encoding: "utf-8" }).trim();
-		} catch {
-			return null;
-		}
-	})();
+	// `pi` on PATH is a wrapper script, so use the real CLI entry from the installed package.
+	const cli = path.join(import.meta.dirname, "node_modules/@earendil-works/pi-coding-agent/dist/cli.js");
 
 	it(
 		"finds the package root that holds the clipboard internals",
-		{ skip: cli ? false : "pi not on PATH" },
+		{ skip: fs.existsSync(cli) ? false : "pi package not installed" },
 		() => {
-			const root = findPiRoot(cli!);
+			const root = findPiRoot(cli);
 			assert.ok(root, "expected a root");
 			assert.ok(fs.existsSync(path.join(root, "dist/utils/clipboard-image.js")));
 			assert.ok(fs.existsSync(path.join(root, "dist/utils/clipboard.js")));
