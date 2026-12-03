@@ -38,6 +38,10 @@ blur_xray disable
 corner_radius 8
 smart_corner_radius enable
 
+shadows enable
+shadow_blur_radius 20
+shadow_color #0000007F
+
 default_dim_inactive 0.25
 dim_inactive_colors.unfocused #000000FF
 
