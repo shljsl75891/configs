@@ -86,7 +86,7 @@ At the LightDM login screen, click the session-type gear icon and select sway.
 Install these yourself. `sway/config` uses them and the steps above do not:
 
 - Brave. `$browser` is `brave-origin` (line 6). The Mod+B and Mod+Shift+B keys open `Profile 2` and `Profile 1`.
-- Wallpapers. `swaybg` picks a random `*.jpg` from `~/gitprojects/wallpapers`. Put at least one image there, or edit the `swaybg` line.
+- Wallpapers. `swaybg` picks a random `*.jpg` or `*.png` from `~/personal/wallpapers`. Put at least one image there, or edit the `swaybg` line.
 - The Bibata cursor theme (`XCURSOR_THEME` in `sway/env`).
 - The NotoSans Nerd Font (used by `sway/scripts/menu.sh`).
 - `nvim`, OnlyOffice (`mimeapps.list`), and PipeWire (`wpctl` for the volume keys).
