@@ -280,25 +280,38 @@ The first run creates `~/Games/prefix` and downloads the Steam Linux Runtime. Th
 
 The Essentials Pack does not include these. I download each from its MixMods page into `~/Games/mods`, run `clamscan` on it, and test the game after each one. The sharemods links sit behind a Cloudflare check, so use a browser. Unpack with `7z x` or `unzip`. The MixSets zip has the password `mixmods.com.br`.
 
-| Mod | Page | Where it goes |
-|---|---|---|
-| SkyGfx v4.2b (official, not "Extended") | https://www.mixmods.com.br/2024/03/sa-skygfx/ | `modloader/SkyGfx` |
-| Project2DFX v4.4 (mixmods build) | https://www.mixmods.com.br/2020/02/sa-project2dfx/ | `modloader/Project2DFX` and `modloader/Open Limit Adjuster` |
-| Improved Fastloader | https://www.mixmods.com.br/2014/02/improved-fastloader-by-link2012.html | `imfast.asi` and `imfast.ini` in the game root, not in `modloader/` |
-| Improved Streaming (PC zip, `EN` folder) | https://www.mixmods.com.br/2026/02/improved-streaming/ | `modloader/Improved Streaming` |
-| portablegta | http://www.mixmods.com.br/2018/07/portablegta-change-saves-folder.html | `modloader/PortableGTA` |
-| MixSets | https://www.mixmods.com.br/2019/08/mod-mixsets.html | `modloader/MixSets` |
-| Proper Fixes (about 500 MB, 1.5 GB unpacked) | https://www.mixmods.com.br/2022/03/sa-proper-fixes/ | `modloader/Proper Fixes` |
-| GPS Redux v1.5 (single player) | https://www.mixmods.com.br/2022/10/sa-gps-redux/ | `modloader/GPS Redux` |
+| Mod | What it does | Page | Where it goes |
+|---|---|---|---|
+| SkyGfx v4.2b (official, not "Extended") | Gives the PC game the PS2 look: PS2 lighting and colour filter on buildings and cars. | https://www.mixmods.com.br/2024/03/sa-skygfx/ | `modloader/SkyGfx` |
+| Project2DFX v4.4 (mixmods build) | Draws far-away lights and LOD models, so the map looks bigger at a low cost. | https://www.mixmods.com.br/2020/02/sa-project2dfx/ | `modloader/Project2DFX` |
+| Open Limit Adjuster v1.7 | Raises the game's hard limits on objects, peds and cars, so big mods do not crash it. | https://www.mixmods.com.br/2022/10/open-limit-adjuster/ | `modloader/Open Limit Adjuster` |
+| Improved Fastloader | Skips the intro and loading screens. | https://www.mixmods.com.br/2014/02/improved-fastloader-by-link2012.html | `imfast.asi` and `imfast.ini` in the game root, not in `modloader/` |
+| Improved Streaming (PC zip, `EN` folder) | Loads the map in the background, so fast driving causes fewer pop-ins and freezes. | https://www.mixmods.com.br/2026/02/improved-streaming/ | `modloader/Improved Streaming` |
+| portablegta | Keeps saves and settings inside the game folder. | http://www.mixmods.com.br/2018/07/portablegta-change-saves-folder.html | `modloader/PortableGTA` |
+| MixSets | Fixes bugs and gives one `.ini` for many game settings, such as anisotropic filtering. | https://www.mixmods.com.br/2019/08/mod-mixsets.html | `modloader/MixSets` |
+| Proper Fixes (about 500 MB, 1.5 GB unpacked) | Fixes map errors: holes, wrong textures, bad collisions and broken objects. | https://www.mixmods.com.br/2022/03/sa-proper-fixes/ | `modloader/Proper Fixes` |
+| GPS Redux v1.5 (single player) | Draws a GTA V-style route line on the minimap to your waypoint. | https://www.mixmods.com.br/2022/10/sa-gps-redux/ | `modloader/GPS Redux` |
+| Proper Player Retex v3.2 | Gives CJ, his clothes and his tattoos sharper textures. It keeps the original model. | https://www.mixmods.com.br/2024/12/proper-player-retex/ | `modloader/Proper Player Retex` |
+| Ragdoll Bullet Physics + Fix (`EN` folder) | Peds fall and tumble with real physics when shot or hit. It does not affect CJ. | https://www.mixmods.com.br/2021/09/mod-ragdoll-bullet-physics-fix-fisica-realista/ | `modloader/Ragdoll Bullet Physics` |
+| Real Skybox v1.3.4 | Replaces the clouds with images of real clouds. | https://www.mixmods.com.br/2021/06/sa-real-skybox/ | `modloader/Real Skybox` |
+| Real Traffic Fix | Makes traffic drive naturally: cars slow in curves, change lanes less and honk less. | https://www.mixmods.com.br/2022/04/real-traffic-fix/ | `modloader/Real Traffic Fix` |
+| Void Weapon Wheel 1.5 | Hold Tab or Q to open a GTA V-style weapon wheel and pick with the mouse. | https://libertycity.net/files/gta-san-andreas/211490-void-weapon-wheel.html | `modloader/VoidWeaponWheel_1.5` |
+| Void Radio Wheel 0.7 (beta) | Hold Tab in a car to open a radio station wheel. | https://libertycity.net/files/gta-san-andreas/212112-void-radio-wheel.html | `modloader/VoidRadioWheel_0.7(BETA)` |
+| Manual DriveBy Refixed | Lets you aim and shoot freely from any vehicle with the right mouse button. | https://libertycity.net/files/gta-san-andreas/213857-manual-driveby-refixed.html | `modloader/Manual Driveby Refixed` |
+
+The Void and Driveby zips come from libertycity, and the others come from MixMods. All of them are CLEO or ASI mods for ModLoader.
 
 Notes:
 
-- Project2DFX already contains Open Limit Adjuster. Do not install a second copy.
+- The Project2DFX zip also holds an older Open Limit Adjuster. Do not copy it. Urbanize needs v1.5.9 or newer, and v1.7 comes from its own page. Never install two copies.
 - SkyGfx must use `buildingPipe=PS2`, which is the default. Proper Fixes needs it.
 - portablegta moves saves and settings to `~/Games/GTA-SA-game/userfiles`. Copy your old `GTA San Andreas User Files` from the prefix into that folder before the first run.
-- Improved Fastloader loads your last save on start. Hold Ctrl at start to see the menu.
+- Improved Fastloader loaded my last save on start, which left no time to choose. I set `AUTO_LOAD=FALSE` in `imfast.ini`, so the game stops at the main menu.
+- In `VoidWeaponWheel.ini` and `VoidRadioWheel.ini` I set `OpenWheelWithScroll = 0`. The mouse wheel no longer opens a wheel, and only Tab does. The wheels slow the game while open. Set `EnableSlowMotion = 0` to turn that off.
+- Manual DriveBy Refixed needs `NoFixHandsToBars = 1` in `modloader/MixSets/MixSets.ini`. Without it, arms stretch on bikes.
+- Real Skybox, Real Traffic Fix, the wheels and DriveBy loaded without trouble. Urbanize crashed at start, even with Open Limit Adjuster v1.7, the Low preset and the HD umbrella. I removed it, and I do not know the cause.
 - In `modloader/MixSets/MixSets.ini` I use the "Fixes (DEFAULT)" file and set `FPSlimit = -1`. Framerate Vigilante (`FPSlimit = 60`) and `DXVK_FRAME_RATE=60` already cap the frame rate.
-- I lowered these lines in `modloader/Project2DFX/SALodLights.ini` to stop stutter when I turn the camera: `LODObjectsDrawDistance = 800.0`, `GenericObjectsDrawDistance = 1.0`, `VegetationDrawDistance = 1.0`.
+- I lowered these lines in `modloader/Project2DFX/SALodLights.ini` to stop stutter when I turn the camera: `LODObjectsDrawDistance = 500.0`, `GenericObjectsDrawDistance = 1.0`, `VegetationDrawDistance = 1.0`. For a shorter, hazier view, also set Options, Display Setup, Advanced, Draw Distance to about a third or half.
 - In `modloader/GPS Redux/SA.GPS.CONF.ini` I set `displayDistance = 1`. Set a waypoint on the pause-menu map to see the route line on the minimap.
 - The SkyGfx orange filter is the PS2 look. Set `colorFilter=PC` in `modloader/SkyGfx/skygfx1.ini` for normal colours. Press F11 in game to reload it.
 - For a game folder backup, run `tar -cf - GTA-SA-game | zstd -3 -T0 -o GTA-SA-game.backup.tar.zst` in `~/Games`.
