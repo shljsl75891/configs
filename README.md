@@ -250,11 +250,11 @@ export WINEPREFIX="$HOME/Games/prefix" PROTONPATH="$HOME/Games/GE-Proton11-16" G
 exec "$HOME/.local/bin/umu-run" gta_sa.exe
 ```
 
-Create `~/Games/GTA-SA-game/dxvk.conf` with the two Intel lines from Troubleshooting. DXVK ignores a missing file.
+Create an empty `~/Games/GTA-SA-game/dxvk.conf`. DXVK 3.2 in GE-Proton needs no options for this game, and it ignores a missing file.
 
 - `WINEDLLOVERRIDES` loads the ASI loader that the mods need.
 - `DXVK_FRAME_RATE=60` caps the frame rate.
-- `DXVK_CONFIG_FILE` points to the Intel fix file from Troubleshooting.
+- `DXVK_CONFIG_FILE` points to the DXVK options file. It is empty by default.
 - Do not set `PROTON_ENABLE_WAYLAND=1`. The intro videos start minimized with it.
 - `wmenu-run` (`Super+r`) lists only programs on `$PATH`, so add a link. It does not read `.desktop` files.
 
@@ -282,7 +282,7 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 
 | Mod | What it does | Page | Where it goes |
 |---|---|---|---|
-| SkyGfx v4.2b (official, not "Extended") | Gives the PC game the PS2 look: PS2 lighting and colour filter on buildings and cars. | https://www.mixmods.com.br/2024/03/sa-skygfx/ | `modloader/SkyGfx` |
+| SkyGfx Extended v1.7 | Gives the PC game the PS2 look: PS2 lighting and colour filter on buildings and cars. Adds the wind shader, so trees sway. | https://www.mixmods.com.br/2024/03/sa-skygfx/ | `modloader/SkyGfx` |
 | Project2DFX v4.4 (mixmods build) | Draws far-away lights and LOD models, so the map looks bigger at a low cost. | https://www.mixmods.com.br/2020/02/sa-project2dfx/ | `modloader/Project2DFX` |
 | Open Limit Adjuster v1.7 | Raises the game's hard limits on objects, peds and cars, so big mods do not crash it. | https://www.mixmods.com.br/2022/10/open-limit-adjuster/ | `modloader/Open Limit Adjuster` |
 | Improved Fastloader | Skips the intro and loading screens. | https://www.mixmods.com.br/2014/02/improved-fastloader-by-link2012.html | `imfast.asi` and `imfast.ini` in the game root, not in `modloader/` |
@@ -327,13 +327,16 @@ RoSA Evolved is a free HD texture pack for the world. The page says it is only a
 5. RoSA needs at least 1024 MB of streaming memory. Replace `modloader/Improved Streaming/ImprovedStreaming.ini` with the file in the Improved Streaming zip under `EN/(settings)/Z - (for RoSA Evolved)`. It sets `StreamMemoryForced = 2048`.
 6. Run `gta-sa`. The first start loads the HD textures and takes longer.
 
-RoSA already includes Proper Player Retex v3.2, so keep one copy. The Proper Fixes readme asks for SkyGfx Extended or Proper Shaders. I use official SkyGfx 4.2b and saw no texture bugs. If the game lags, delete the two RoSA folders, restore the normal Proper Fixes and the old `ImprovedStreaming.ini`, and remove the priority line.
+RoSA already includes Proper Player Retex v3.2, so keep one copy. The Proper Fixes readme asks for SkyGfx Extended or Proper Shaders, so I use SkyGfx Extended. In its `skygfx1.ini` I set `stochasticTexturing=0`, `detailMaps=0`, `vehiclePipe=PS2`, `ps2Modulate=1`, `sunGlare=0`, `neoWaterDrops=0`, `lightningIlluminatesWorld=0` and `colorFilter=PS2`. If the game lags, delete the two RoSA folders, restore the normal Proper Fixes and the old `ImprovedStreaming.ini`, and remove the priority line.
 
 ### Troubleshooting
 
 - Black screen blinks and the game closes: install the i386 Vulkan libraries from step 1. Run `PROTON_LOG=1 PROTON_LOG_DIR=/tmp ~/Games/GTA-SA-game/play.sh`, then search `/tmp/steam-*.log` for `Failed to create Vulkan instance`.
 - Crash at start after you add mods: delete the ModLoader cache and `gta_sa.set`.
-- Artifacts on Intel graphics, such as noisy patches on tree leaves: put `d3d9.ffUbershaderVS = False` and `d3d9.ffUbershaderPS = False` in `~/Games/GTA-SA-game/dxvk.conf` and add `DXVK_CONFIG_FILE="$PWD/dxvk.conf"` to the `export` line in `play.sh`.
+- Pedestrians vanish when you walk away: they use a short default draw distance. Set `PedDrawDist = 100` in `modloader/MixSets/MixSets.ini`. Lower it if the camera lags.
+- Textures stay blurry for a few seconds after you leave an interior. The game is streaming the large RoSA textures, so wait.
+- Set `PreloadLODs = 0` in `modloader/Project2DFX/SALodLights.ini`, because Improved Streaming already preloads LODs.
+- Noisy leaf patches on Intel graphics were fixed by SkyGfx Extended. The old `d3d9.ffUbershader` DXVK options no longer exist in DXVK 3.2.
 - Saves are in `~/Games/prefix/drive_c/users/steamuser/Documents/GTA San Andreas User Files/`. Back them up.
 
 ## Screenshots
