@@ -311,10 +311,32 @@ Notes:
 - Manual DriveBy Refixed needs `NoFixHandsToBars = 1` in `modloader/MixSets/MixSets.ini`. Without it, arms stretch on bikes.
 - Real Skybox, Real Traffic Fix, the wheels and DriveBy loaded without trouble. Urbanize crashed at start, even with Open Limit Adjuster v1.7, the Low preset and the HD umbrella. I removed it, and I do not know the cause.
 - In `modloader/MixSets/MixSets.ini` I use the "Fixes (DEFAULT)" file and set `FPSlimit = -1`. Framerate Vigilante (`FPSlimit = 60`) and `DXVK_FRAME_RATE=60` already cap the frame rate.
-- I lowered these lines in `modloader/Project2DFX/SALodLights.ini` to stop stutter when I turn the camera: `LODObjectsDrawDistance = 500.0`, `GenericObjectsDrawDistance = 1.0`, `VegetationDrawDistance = 1.0`. For a shorter, hazier view, also set Options, Display Setup, Advanced, Draw Distance to about a third or half.
+- I changed these lines in `modloader/Project2DFX/SALodLights.ini` to stop stutter when I turn the camera: `LODObjectsDrawDistance = 500.0`, `GenericObjectsDrawDistance = 1.0`, `VegetationDrawDistance = 1.0`. For a shorter, hazier view, also set Options, Display Setup, Advanced, Draw Distance to about a third or half. In the RoSA copy (next section) I set `LODObjectsDrawDistance = 1500.0` for a longer view. I have not tested whether that value lags.
 - In `modloader/GPS Redux/SA.GPS.CONF.ini` I set `displayDistance = 1`. Set a waypoint on the pause-menu map to see the route line on the minimap.
 - The SkyGfx orange filter is the PS2 look. Set `colorFilter=PC` in `modloader/SkyGfx/skygfx1.ini` for normal colours. Press F11 in game to reload it.
 - For a game folder backup, run `tar -cf - GTA-SA-game | zstd -3 -T0 -o GTA-SA-game.backup.tar.zst` in `~/Games`.
+
+### 6. Optional: RoSA Evolved HD textures
+
+RoSA Evolved is a free HD texture pack for the world. The page says it is only about 20% to 30% done, so some textures stay original. I install it in a copy of the game, so the plain game stays as a backup.
+
+1. Download RoSA from the author's public post. The MixMods page [RoSA Project Evolved](https://www.mixmods.com.br/2023/07/rosa-project-evolved-remaster-texturas-hd/) links to it. The file is about 6.4 GB packed and 14 GB unpacked.
+2. From the Proper Fixes page, download the file "Proper Fixes PC for Rosa Evolved". The normal Proper Fixes crashes with RoSA.
+3. Copy the game and give the copy its own prefix. The shared ModLoader cache in one prefix can crash the game at start.
+
+```bash
+cd ~/Games
+cp -a GTA-SA-game GTA-SA-rosa
+# In GTA-SA-rosa/play.sh, set WINEPREFIX to "$HOME/Games/prefix-rosa"
+ln -sf ~/Games/GTA-SA-rosa/play.sh ~/.local/bin/gta-sa-rosa
+```
+
+4. Unpack both files with `7z x` and run `clamscan -r` on them. In `GTA-SA-rosa/modloader`, delete the `Proper Fixes` folder. Put in the RoSA version of `Proper Fixes` and the `RoSA Project Evolved` folder.
+5. Add `Proper Fixes = 60` under `[Profiles.Default.Priority]` in `modloader/modloader.ini`. Proper Fixes must have a higher number than RoSA, or the game crashes.
+6. RoSA needs at least 1024 MB of streaming memory. Replace `modloader/Improved Streaming/ImprovedStreaming.ini` with the file in the Improved Streaming zip under `EN/(settings)/Z - (for RoSA Evolved)`. It sets `StreamMemoryForced = 2048`.
+7. Run `gta-sa-rosa`. The first start sets up the new prefix and takes a few minutes.
+
+RoSA already includes Proper Player Retex v3.2, so keep one copy. The Proper Fixes readme asks for SkyGfx Extended or Proper Shaders. I use official SkyGfx 4.2b and saw no texture bugs. If the game lags, delete `GTA-SA-rosa` and `prefix-rosa`.
 
 ### Troubleshooting
 
