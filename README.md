@@ -245,7 +245,7 @@ Put this in `~/Games/GTA-SA-game/play.sh` and run `chmod +x` on it.
 #!/bin/sh
 cd "$(dirname "$(readlink -f "$0")")" || exit 1
 export WINEPREFIX="$HOME/Games/prefix" PROTONPATH="$HOME/Games/GE-Proton11-16" GAMEID=umu-12120 \
-       WINEDLLOVERRIDES="vorbisFile,vorbisHooked=n,b" DXVK_FRAME_RATE=60 \
+       WINEDLLOVERRIDES="vorbisFile,vorbisHooked=n,b" \
        DXVK_CONFIG_FILE="$PWD/dxvk.conf"
 exec "$HOME/.local/bin/umu-run" gta_sa.exe
 ```
@@ -253,7 +253,7 @@ exec "$HOME/.local/bin/umu-run" gta_sa.exe
 Create an empty `~/Games/GTA-SA-game/dxvk.conf`. DXVK 3.2 in GE-Proton needs no options for this game, and it ignores a missing file.
 
 - `WINEDLLOVERRIDES` loads the ASI loader that the mods need.
-- `DXVK_FRAME_RATE=60` caps the frame rate.
+- The in-game Frame Limiter (menu) and Framerate Vigilante cap the frame rate at 60, so no DXVK cap is set. Keep the Frame Limiter ON. To see FPS, start with `DXVK_HUD=fps,frametimes gta-sa`.
 - `DXVK_CONFIG_FILE` points to the DXVK options file. It is empty by default.
 - Do not set `PROTON_ENABLE_WAYLAND=1`. The intro videos start minimized with it.
 - `wmenu-run` (`Super+r`) lists only programs on `$PATH`, so add a link. It does not read `.desktop` files.
@@ -311,11 +311,11 @@ Notes:
 - In `VoidWeaponWheel.ini` and `VoidRadioWheel.ini` I set `OpenWheelWithScroll = 0`. The mouse wheel no longer opens a wheel, and only Tab does. The wheels slow the game while open. Set `EnableSlowMotion = 0` to turn that off.
 - Manual DriveBy Refixed needs `NoFixHandsToBars = 1` in `modloader/MixSets/MixSets.ini`. Without it, arms stretch on bikes.
 - Real Skybox, Real Traffic Fix, the wheels and DriveBy loaded without trouble.
-- Urbanize needs two copies: copy its `CLEO` folder into the game's `CLEO` folder (CLEO 4.4.4 cannot load scripts from `modloader`), and copy `modloader/Urbanize` into `modloader`. Do not copy the `(extras)` folder. I use the Medium preset: copy `(settings)/2- Medium (default)/CLEO/Urbanize/Urbanize.ini` over `CLEO/Urbanize/Urbanize.ini`. Use the Low preset if the game lags. Leave its priority at the default.
+- Urbanize needs two copies: copy its `CLEO` folder into the game's `CLEO` folder (CLEO 4.4.4 cannot load scripts from `modloader`), and copy `modloader/Urbanize` into `modloader`. Do not copy the `(extras)` folder. I use the Low preset for a steady 60 FPS: copy `(settings)/1- Low/CLEO/Urbanize/Urbanize.ini` over `CLEO/Urbanize/Urbanize.ini`. The Medium preset adds more peds and cars but lags more. Leave its priority at the default.
 - Urbanize crashed with the old SkyGfx 4.2b. CLEO+ loads its umbrella model with a long path, and SkyGfx 4.2b overflows a 32-byte name buffer, which breaks its texture table. SkyGfx Extended does not break there, so install Extended first. This cause comes from reading the code and from public crash logs, not from a test.
-- In `modloader/MixSets/MixSets.ini` I use the "Fixes (DEFAULT)" file and set `FPSlimit = -1`. Framerate Vigilante (`FPSlimit = 60`) and `DXVK_FRAME_RATE=60` already cap the frame rate.
-- I changed these lines in `modloader/Project2DFX/SALodLights.ini` to stop stutter when I turn the camera: `LODObjectsDrawDistance = 500.0`, `GenericObjectsDrawDistance = 1.0`, `VegetationDrawDistance = 1.0`. For a shorter, hazier view, also set Options, Display Setup, Advanced, Draw Distance to about a third or half. In the RoSA copy (next section) I set `LODObjectsDrawDistance = 1500.0` for a longer view. I have not tested whether that value lags.
-- In `modloader/GPS Redux/SA.GPS.CONF.ini` I set `displayDistance = 1`. Set a waypoint on the pause-menu map to see the route line on the minimap.
+- In `modloader/MixSets/MixSets.ini` I use the "Fixes (DEFAULT)" file and set `FPSlimit = -1`. Framerate Vigilante (`FPSlimit = 60`) already caps the frame rate. I also set `FxEmissionRateShare = 1`, which keeps smoke and sparks at the Medium rate while Visual FX stays High.
+- I changed these lines in `modloader/Project2DFX/SALodLights.ini` to stop stutter when I turn the camera: `LODObjectsDrawDistance = 500.0`, `GenericObjectsDrawDistance = 1.0`, `VegetationDrawDistance = 1.0`. For a shorter, hazier view, also set Options, Display Setup, Advanced, Draw Distance to about a third or half. With RoSA I use `LODObjectsDrawDistance = 1000.0`. A value of 1500.0 was longer but heavier. For a steady 60 FPS I also set `doRadiosity=0` in `modloader/SkyGfx/skygfx1.ini` and `iNumSubsteps = 3` in `modloader/Ragdoll Bullet Physics/RagDoll_physics.ini`.
+- In `modloader/GPS Redux/SA.GPS.CONF.ini` I set `displayDistance = 0` to hide the distance counter. Set a waypoint on the pause-menu map to see the route line on the minimap.
 - The SkyGfx orange filter is the PS2 look. Set `colorFilter=PC` in `modloader/SkyGfx/skygfx1.ini` for normal colours. Press F11 in game to reload it.
 - For a game folder backup, run `tar -cf - GTA-SA-game | zstd -3 -T0 -o GTA-SA-game.backup.tar.zst` in `~/Games`.
 
@@ -336,7 +336,7 @@ RoSA already includes Proper Player Retex v3.2, so keep one copy. The Proper Fix
 
 - Black screen blinks and the game closes: install the i386 Vulkan libraries from step 1. Run `PROTON_LOG=1 PROTON_LOG_DIR=/tmp ~/Games/GTA-SA-game/play.sh`, then search `/tmp/steam-*.log` for `Failed to create Vulkan instance`.
 - Crash at start after you add mods: delete the ModLoader cache and `gta_sa.set`.
-- Pedestrians vanish when you walk away: they use a short default draw distance. Set `PedDrawDist = 100` in `modloader/MixSets/MixSets.ini`. Lower it if the camera lags.
+- Pedestrians vanish when you walk away: they use a short default draw distance. Set `PedDrawDist = 80` in `modloader/MixSets/MixSets.ini`. The default is 60. Lower it if the camera lags.
 - Textures stay blurry for a few seconds after you leave an interior. The game is streaming the large RoSA textures, so wait.
 - Set `PreloadLODs = 0` in `modloader/Project2DFX/SALodLights.ini`, because Improved Streaming already preloads LODs.
 - Noisy leaf patches on Intel graphics were fixed by SkyGfx Extended. The old `d3d9.ffUbershader` DXVK options no longer exist in DXVK 3.2.
