@@ -286,7 +286,7 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | Project2DFX v4.4 (mixmods build) | Draws far-away lights and LOD models, so the map looks bigger at a low cost. | https://www.mixmods.com.br/2020/02/sa-project2dfx/ | `modloader/Project2DFX` |
 | Open Limit Adjuster v1.7 | Raises the game's hard limits on objects, peds and cars, so big mods do not crash it. | https://www.mixmods.com.br/2022/10/open-limit-adjuster/ | `modloader/Open Limit Adjuster` |
 | Improved Fastloader | Skips the intro and loading screens. | https://www.mixmods.com.br/2014/02/improved-fastloader-by-link2012.html | `imfast.asi` and `imfast.ini` in the game root, not in `modloader/` |
-| Improved Streaming (PC zip, `EN` folder) | Loads the map in the background, so fast driving causes fewer pop-ins and freezes. | https://www.mixmods.com.br/2026/02/improved-streaming/ | `modloader/Improved Streaming` |
+| Proper Streaming v1.3 (`EN` folder) | Successor to Improved Streaming. Loads the map in the background and keeps textures in a separate 64-bit helper (`ProperStreaming64.exe`). It also compresses textures and stores identical ones once, so RAM use drops a lot. Uninstall Improved Streaming first. | https://www.mixmods.com.br/2026/12/proper-streaming/ | `modloader/Proper Streaming` |
 | portablegta | Keeps saves and settings inside the game folder. | http://www.mixmods.com.br/2018/07/portablegta-change-saves-folder.html | `modloader/PortableGTA` |
 | MixSets | Fixes bugs and gives one `.ini` for many game settings, such as anisotropic filtering. | https://www.mixmods.com.br/2019/08/mod-mixsets.html | `modloader/MixSets` |
 | Proper Fixes (about 500 MB, 1.5 GB unpacked) | Fixes map errors: holes, wrong textures, bad collisions and broken objects. | https://www.mixmods.com.br/2022/03/sa-proper-fixes/ | `modloader/Proper Fixes` |
@@ -327,10 +327,10 @@ RoSA Evolved is a free HD texture pack for the world. The page says it is only a
 2. From the Proper Fixes page, download the file "Proper Fixes PC for Rosa Evolved". The normal Proper Fixes crashes with RoSA.
 3. Unpack both files with `7z x` and run `clamscan -r` on them. In `GTA-SA-game/modloader`, delete the `Proper Fixes` folder. Put in the RoSA version of `Proper Fixes` and the `RoSA Project Evolved` folder. Delete the `1-SAMP and MTA`, `2-ImgLimitAdjuster error fix` and `3-Bonus Skins` folders inside the RoSA folder. They are not needed here.
 4. Add `Proper Fixes = 60` under `[Profiles.Default.Priority]` in `modloader/modloader.ini`. Proper Fixes must have a higher number than RoSA, or the game crashes.
-5. RoSA needs at least 1024 MB of streaming memory. Replace `modloader/Improved Streaming/ImprovedStreaming.ini` with the file in the Improved Streaming zip under `EN/(settings)/Z - (for RoSA Evolved)`. It sets `StreamMemoryForced = 2048`.
+5. RoSA needs at least 1024 MB of streaming memory. Replace `modloader/Proper Streaming/ProperStreaming.ini` with the file in the Proper Streaming zip under `EN/(settings)/Z - (for RoSA Evolved)`. It sets `StreamMemoryForced = 2048`.
 6. Run `gta-sa`. The first start loads the HD textures and takes longer.
 
-RoSA already includes Proper Player Retex v3.2, so keep one copy. The Proper Fixes readme asks for SkyGfx Extended or Proper Shaders, so I use SkyGfx Extended. In its `skygfx1.ini` I set `stochasticTexturing=0`, `detailMaps=0`, `vehiclePipe=PS2`, `ps2Modulate=1`, `sunGlare=0`, `neoWaterDrops=0`, `lightningIlluminatesWorld=0` and `colorFilter=PS2`. If the game lags, delete the two RoSA folders, restore the normal Proper Fixes and the old `ImprovedStreaming.ini`, and remove the priority line.
+RoSA already includes Proper Player Retex v3.2, so keep one copy. The Proper Fixes readme asks for SkyGfx Extended or Proper Shaders, so I use SkyGfx Extended. In its `skygfx1.ini` I set `stochasticTexturing=0`, `detailMaps=0`, `vehiclePipe=PS2`, `ps2Modulate=1`, `sunGlare=0`, `neoWaterDrops=0`, `lightningIlluminatesWorld=0` and `colorFilter=PS2`. If the game lags, delete the two RoSA folders, restore the normal Proper Fixes and the Improved Streaming mod, and remove the priority line.
 
 ### Troubleshooting
 
@@ -338,7 +338,7 @@ RoSA already includes Proper Player Retex v3.2, so keep one copy. The Proper Fix
 - Crash at start after you add mods: delete the ModLoader cache and `gta_sa.set`.
 - Pedestrians vanish when you walk away: they use a short default draw distance. Set `PedDrawDist = 80` in `modloader/MixSets/MixSets.ini`. The default is 60. Lower it if the camera lags.
 - Textures stay blurry for a few seconds after you leave an interior. The game is streaming the large RoSA textures, so wait.
-- Set `PreloadLODs = 0` in `modloader/Project2DFX/SALodLights.ini`, because Improved Streaming already preloads LODs.
+- Set `PreloadLODs = 0` in `modloader/Project2DFX/SALodLights.ini`, because Proper Streaming already preloads LODs.
 - Noisy leaf patches on Intel graphics were fixed by SkyGfx Extended. The old `d3d9.ffUbershader` DXVK options no longer exist in DXVK 3.2.
 - Saves are in `~/Games/prefix/drive_c/users/steamuser/Documents/GTA San Andreas User Files/`. Back them up.
 
