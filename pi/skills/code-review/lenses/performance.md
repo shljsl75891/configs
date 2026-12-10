@@ -18,7 +18,7 @@ Goal: find avoidable cost. Measure or reason from the code; do not guess micro-g
 - **Leaks** — missing cleanup of subscriptions, listeners, timers, effects, streams; growing caches.
 - **Payload** — fetching or returning more data than used; no pagination; large bundle import where a small one fits.
 - **Frontend** — change detection or re-render storms, missing `track`/`trackBy`/keys, layout thrash.
-- **Constraints** — any performance limit in `SPEC.md` that the change breaks.
+- **Constraints** — any performance limit in the requirements that the change breaks.
 
 ## Output
 
