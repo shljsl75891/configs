@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.9.0",
+  "lastChangelogVersion": "1.9.1",
   "theme": "gruvbox-dark-hard",
   "quietStartup": "header",
   "defaultProvider": "anthropic",
@@ -98,5 +98,6 @@
     "anthropic/claude-opus-5-5": "low",
     "anthropic/claude-haiku-5-5": "medium",
     "anthropic/claude-sonnet-5-5": "low"
-  }
+  },
+  "radiusIntroShown": true
 }
