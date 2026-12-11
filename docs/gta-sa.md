@@ -125,6 +125,8 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | Sprint Everywhere (v1.0) | Lets CJ sprint in places where the game normally blocks it. | https://www.mixmods.com.br | `modloader/Sprint Everywhere` |
 | Fair Police (v2.0.2) | CLEO+ script that makes the police fairer. | https://www.mixmods.com.br | `modloader/Fair Police` |
 | Spread Fix | One `spreadfix.asi` by Ryosuke839 that changes the weapon spread. | https://www.mixmods.com.br | `modloader/Spread Fix` |
+| VehDeform (v1.3) | Car bodies bend in crashes. Tires and parts can come off, and ambient peds in a car can die in hard crashes. The cheat `VDCOL` turns it on and off, for example when a mission breaks. I use the default settings. The archive password is `123`. | https://www.mixmods.com.br | `modloader/VehDeform` |
+| Agua HD (Ktn) | A seamless HD water texture. I use the "original particle.txd with water installed" download. It replaces the vanilla `models/particle.txd`, and no other mod of mine ships that file. SkyGfx already fixes the light square near the player. | https://www.mixmods.com.br/2018/09/agua-hd-com-repeticao-perfeita/ | `modloader/Agua HD` |
 | Radar Map by wD D159 (02/2023) | Replaces the mini-map and the pause-menu map with a new map. I use the dark 256 version from `(pc)/(dark)/(256)`. The 512 version is sharper but the radar can go blank at speed. | https://www.mixmods.com.br | `modloader/Radar Map by wD D159` |
 
 The Void and Driveby zips come from libertycity, and the others come from MixMods. All of them are CLEO or ASI mods for ModLoader.
