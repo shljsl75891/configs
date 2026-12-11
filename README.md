@@ -299,6 +299,8 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | Void Weapon Wheel 1.5 | Hold Tab or Q to open a GTA V-style weapon wheel and pick with the mouse. | https://libertycity.net/files/gta-san-andreas/211490-void-weapon-wheel.html | `modloader/VoidWeaponWheel_1.5` |
 | Void Radio Wheel 0.7 (beta) | Hold Tab in a car to open a radio station wheel. | https://libertycity.net/files/gta-san-andreas/212112-void-radio-wheel.html | `modloader/VoidRadioWheel_0.7(BETA)` |
 | Manual DriveBy Refixed | Lets you aim and shoot freely from any vehicle with the right mouse button. | https://libertycity.net/files/gta-san-andreas/213857-manual-driveby-refixed.html | `modloader/Manual Driveby Refixed` |
+| Remove Brass Knuckles v1.0 (PC classic folder) | Removes the brass knuckles pickups, so the fist slot stays plain. | https://www.mixmods.com.br/ (search the name) | `modloader/Remove Brass Knuckles` |
+| Torch Mod 2018 | Replaces the molotov with a torch. RoSA also replaces `molotov.dff`, so add `Torch Mod = 70` under `[Profiles.Default.Priority]` in `modloader/modloader.ini`. | https://www.mixmods.com.br/ (search the name) | `modloader/Torch Mod` |
 
 The Void and Driveby zips come from libertycity, and the others come from MixMods. All of them are CLEO or ASI mods for ModLoader.
 
