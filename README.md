@@ -301,7 +301,8 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | Manual DriveBy Refixed | Lets you aim and shoot freely from any vehicle with the right mouse button. | https://libertycity.net/files/gta-san-andreas/213857-manual-driveby-refixed.html | `modloader/Manual Driveby Refixed` |
 | Remove Brass Knuckles v1.0 (PC classic folder) | Removes the brass knuckles pickups, so the fist slot stays plain. | https://www.mixmods.com.br/ (search the name) | `modloader/Remove Brass Knuckles` |
 | Torch Mod 2018 | Replaces the molotov with a torch. RoSA also replaces `molotov.dff`, so add `Torch Mod = 70` under `[Profiles.Default.Priority]` in `modloader/modloader.ini`. | https://www.mixmods.com.br/ (search the name) | `modloader/Torch Mod` |
-| Advanced Aiming Mod v1.4 | Moves the camera over CJ's shoulder while you aim, like GTA IV and V. Press Z or X to switch shoulders. | https://www.mixmods.com.br/2022/06/advanced-aiming-mod/ | `modloader/Advanced Aiming Mod` |
+| Advanced Aiming Mod v1.4 | Moves the camera over CJ's shoulder while you aim, like GTA IV and V. The shoulder-switch keys (Z and X) are off: `VIRTUAL_KEY 0 0` in `aimingSets.dat`. | https://www.mixmods.com.br/2022/06/advanced-aiming-mod/ | `modloader/Advanced Aiming Mod` |
+| SAAS Standard (jul-16) and Update (ago-16) | Adds birds, wind, crickets, gulls and city sounds. It turns the car radio off and mutes engines by default (`turnOffRadio` and `engineLowVol` in `SAAS.ini`). | https://www.mixmods.com.br/2018/07/saas-san-andreas-ambient-sounds/ | `CLEO/` (`SAAS.cs`, `SAAS.ini`, `newOpcodes.cleo`, `CLEO_SOUNDS`) |
 
 The Void and Driveby zips come from libertycity, and the others come from MixMods. All of them are CLEO or ASI mods for ModLoader.
 
