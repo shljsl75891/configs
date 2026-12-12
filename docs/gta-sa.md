@@ -106,7 +106,6 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | Ragdoll Bullet Physics + Fix (`EN` folder) | Peds fall and tumble with real physics when shot or hit. It does not affect CJ. | https://www.mixmods.com.br/2021/09/mod-ragdoll-bullet-physics-fix-fisica-realista/ | `modloader/Ragdoll Bullet Physics` |
 | Real Skybox v1.3.4 | Replaces the clouds with images of real clouds. | https://www.mixmods.com.br/2021/06/sa-real-skybox/ | `modloader/Real Skybox` |
 | Real Traffic Fix | Makes traffic drive naturally: cars slow in curves, change lanes less and honk less. | https://www.mixmods.com.br/2022/04/real-traffic-fix/ | `modloader/Real Traffic Fix` |
-| Urbanize 12-25 Final 1 | Adds street props, extra pedestrians and cars to the map. | https://www.mixmods.com.br/2026/02/urbanize/ | `CLEO/Urbanize` and `modloader/Urbanize` |
 | Void Weapon Wheel 1.5 | Hold Tab or Q to open a GTA V-style weapon wheel and pick with the mouse. | https://libertycity.net/files/gta-san-andreas/211490-void-weapon-wheel.html | `modloader/VoidWeaponWheel_1.5` |
 | Void Radio Wheel 0.7 (beta) | Hold Tab in a car to open a radio station wheel. | https://libertycity.net/files/gta-san-andreas/212112-void-radio-wheel.html | `modloader/VoidRadioWheel_0.7(BETA)` |
 | Manual DriveBy Refixed | Lets you aim and shoot freely from any vehicle with the right mouse button. | https://libertycity.net/files/gta-san-andreas/213857-manual-driveby-refixed.html | `modloader/Manual Driveby Refixed` |
@@ -146,7 +145,7 @@ The Void and Driveby zips come from libertycity, and the others come from MixMod
 
 Notes:
 
-- The Project2DFX zip also holds an older Open Limit Adjuster. Do not copy it. Urbanize needs v1.5.9 or newer, and v1.7 comes from its own page. Never install two copies.
+- The Project2DFX zip also holds an older Open Limit Adjuster. Do not copy it. I use v1.7 from its own page. Never install two copies.
 - SkyGfx must use `buildingPipe=PS2`, which is the default. Proper Fixes needs it.
 - For a steady 60 FPS I set `envMapFarClipMult=0.5` and `grassBackfaceCull=1` in `modloader/SkyGfx/skygfx1.ini`. I keep `vehiclePipe=Env`, because `vehiclePipe=PS2` may have caused the black shape in the Catalina cutscene. I did not prove this. I also removed Revamped Vehicles, VehFuncs and VehDeform to save CPU time.
 - In the game menu I turn Frame Limiter on, Anti-Aliasing off and Visual FX to High, at 1920x1200.
@@ -161,8 +160,7 @@ Notes:
 - Manual DriveBy Refixed needs `NoFixHandsToBars = 1` in `modloader/MixSets/MixSets.ini`. Without it, arms stretch on bikes.
 - Skate Mod broke the motorbike lean animation of the Sanchez, so I do not use it. I found this by taking mods out in groups. Its `bikearmfix.asi` alone was not the cause, and I did not find the exact file.
 - Real Skybox, Real Traffic Fix, the wheels and DriveBy loaded without trouble.
-- Urbanize needs two copies: copy its `CLEO` folder into the game's `CLEO` folder (CLEO 4.4.4 cannot load scripts from `modloader`), and copy `modloader/Urbanize` into `modloader`. Do not copy the `(extras)` folder. I use the Medium preset, which is the default in the zip: `Density = 0.9`, `PedPopulationMult = 2.3` and `VehPopulationMult = 1.3`. If the frame rate drops below 60, go back to the Low values (`0.5`, `1.3` and `1.2`). The Medium and High presets add more peds and cars but lag more. Leave its priority at the default.
-- Urbanize crashed with the old SkyGfx 4.2b. CLEO+ loads its umbrella model with a long path, and SkyGfx 4.2b overflows a 32-byte name buffer, which breaks its texture table. SkyGfx Extended does not break there, so install Extended first. This cause comes from reading the code and from public crash logs, not from a test.
+- I removed Urbanize. In San Fierro my car kept stopping on things in the road, near the footpaths, and the problem stopped when I turned the mod off. I did not find which of its parts caused it. A web search found no report of the same problem. Urbanize also crashed with the old SkyGfx 4.2b, so it needs SkyGfx Extended.
 - In `modloader/MixSets/MixSets.ini` I use the "Fixes (DEFAULT)" file and set `FPSlimit = -1`. Framerate Vigilante (`FPSlimit = 60`) already caps the frame rate. I also set `FxEmissionRateShare = 1`, which keeps smoke and sparks at the Medium rate while Visual FX stays High.
 - I changed these lines in `modloader/Project2DFX/SALodLights.ini` to stop stutter when I turn the camera: `LODObjectsDrawDistance = 500.0`, `GenericObjectsDrawDistance = 1.0`, `VegetationDrawDistance = 1.0`. For a shorter, hazier view, also set Options, Display Setup, Advanced, Draw Distance to about a third or half. With RoSA I use `LODObjectsDrawDistance = 1000.0`. A value of 1500.0 was longer but heavier. For a steady 60 FPS I also set `doRadiosity=0` in `modloader/SkyGfx/skygfx1.ini` and `iNumSubsteps = 3` in `modloader/Ragdoll Bullet Physics/RagDoll_physics.ini`.
 - In `modloader/GPS Redux/SA.GPS.CONF.ini` I set `displayDistance = 1` to show the distance counter and `respectTrafficLaneDirection = 0` so routes may cut across lanes. Set a waypoint on the pause-menu map to see the route line on the minimap.
