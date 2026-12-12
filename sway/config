@@ -53,6 +53,7 @@ layer_effects "notifications" blur enable; blur_ignore_transparent enable; corne
 for_window [all] opacity 0.90
 for_window [app_id="mpv"] opacity 1, blur disable, dim_inactive 0
 for_window [class="mpv"] opacity 1
+for_window [class="steam_app_12120"] opacity 1, blur disable, shadows disable, dim_inactive 0
 
 seat seat0 xcursor_theme Bibata-Modern-Classic 20
 focus_follows_mouse no
