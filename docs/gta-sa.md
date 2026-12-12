@@ -128,6 +128,15 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | Agua HD (Ktn) | A seamless HD water texture. I use the "original particle.txd with water installed" download. It replaces the vanilla `models/particle.txd`, and no other mod of mine ships that file. SkyGfx already fixes the light square near the player. | https://www.mixmods.com.br/2018/09/agua-hd-com-repeticao-perfeita/ | `modloader/Agua HD` |
 | Loadscreens Definitive (v1.1) | Replaces the loading screens with HD art. I use the 2K folder for my 1920x1200 screen. The 4K folder is for 3840x2160. The readme says the new Widescreen Fix forces non-widescreen loadscreens, and my Essentials Pack has the new version, so the loading screens may look stretched. I did not test it. | https://www.mixmods.com.br | `modloader/Loadscreens 2K Definitive` |
 | Radar Map by wD D159 (02/2023) | Replaces the mini-map and the pause-menu map with a new map. I use the dark 256 version from `(pc)/(dark)/(256)`. The 512 version is sharper but the radar can go blank at speed. | https://www.mixmods.com.br | `modloader/Radar Map by wD D159` |
+| Ladders (v2.2) | Lets CJ climb ladders with the keys L and I. | https://www.mixmods.com.br | `modloader/Ladders` |
+| Santa Maria Pier Extended (v0.5.1) | Extends the Santa Maria pier. I merged the low textures and set priority 70 in `modloader.ini`. Its `laxref.col` overrides the copy from Enterable Hidden Interiors. | https://www.mixmods.com.br | `modloader/Santa Maria Pier Extended` |
+| Illuminated Vinewood Sign (PC) | Lights the Vinewood sign at night. | https://www.mixmods.com.br | `modloader/Illuminated Vinewood Sign` |
+| Wind Farm (v1.0.2) | Adds a wind farm to the map. | https://www.mixmods.com.br | `modloader/Wind Farm` |
+| Beach Club Safehouse | Adds a beach club safehouse. I merged the LOD vegetation. Without the Buy Property mod you cannot buy or save there. | https://www.mixmods.com.br | `modloader/Beach Club Safehouse` |
+| Player Move Head | CJ's head turns to follow the camera. | https://www.mixmods.com.br | `modloader/Player Move Head` |
+| 24h TimeCycle (The Hero) | Loader that lets the game read a 24-hour `timecyc_24h.dat`. Put `timecycle24.asi` in the game root, not in `modloader`. It crashes if any `timecyc.dat` is inside `modloader`. | https://www.mixmods.com.br/2017/08/24h-timecycle-timecyc-dat-de-24-horas/ | game root |
+| Skyline Timecyc (sborges98) | Fixes weather and lighting colors, at no FPS cost. I use `(mod 2019 experimental)`, made for the PS2 colour filter. Copy its `data/timecyc_24h.dat` to the game's `data` folder. The author suggests setting in-game Brightness to half. | https://www.mixmods.com.br/2021/04/skyline-timecyc-cores-corrigidas/ | `data/timecyc_24h.dat` |
+| More Radar Icons (v2.0) | Adds more radar icons, such as fire and police stations. Needs CLEO+. Set `Enabled = 0` in its `.ini` to turn a type off. | https://www.mixmods.com.br | `modloader/More Radar Icons` |
 
 The Void and Driveby zips come from libertycity, and the others come from MixMods. All of them are CLEO or ASI mods for ModLoader.
 
