@@ -125,7 +125,6 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | Fair Police (v2.0.2) | CLEO+ script that makes the police fairer. | https://www.mixmods.com.br | `modloader/Fair Police` |
 | Spread Fix | One `spreadfix.asi` by Ryosuke839 that changes the weapon spread. | https://www.mixmods.com.br | `modloader/Spread Fix` |
 | Agua HD (Ktn) | A seamless HD water texture. I use the "original particle.txd with water installed" download. It replaces the vanilla `models/particle.txd`, and no other mod of mine ships that file. SkyGfx already fixes the light square near the player. | https://www.mixmods.com.br/2018/09/agua-hd-com-repeticao-perfeita/ | `modloader/Agua HD` |
-| Loadscreens Definitive (v1.1) | Replaces the loading screens with HD art. I use the 2K folder for my 1920x1200 screen. The 4K folder is for 3840x2160. The readme says the new Widescreen Fix forces non-widescreen loadscreens, and my Essentials Pack has the new version, so the loading screens may look stretched. I did not test it. | https://www.mixmods.com.br | `modloader/Loadscreens 2K Definitive` |
 | Radar Map by wD D159 (02/2023) | Replaces the mini-map and the pause-menu map with a new map. I use the dark 256 version from `(pc)/(dark)/(256)`. The 512 version is sharper but the radar can go blank at speed. | https://www.mixmods.com.br | `modloader/Radar Map by wD D159` |
 | Ladders (v2.2) | Lets CJ climb ladders with the keys L and I. | https://www.mixmods.com.br | `modloader/Ladders` |
 | Santa Maria Pier Extended (v0.5.1) | Extends the Santa Maria pier. I merged the low textures and set priority 70 in `modloader.ini`. Its `laxref.col` overrides the copy from Enterable Hidden Interiors. | https://www.mixmods.com.br | `modloader/Santa Maria Pier Extended` |
@@ -138,6 +137,9 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | ImprovedMove (v0.2.2) | Slows the blending between animations, so moves look smoother. CJ walks by default, and you press sprint once to run. I use the default `.ini`. Use the `EN/ImprovedMove` folder. | https://www.mixmods.com.br | `modloader/ImprovedMove` |
 | Animação de Ferimento (Den4ik, 2015) | A shot ped plays an injured animation. It is one CLEO script, `anim_dead.cs`. I did not check how it works with Ragdoll Bullet Physics. | https://www.mixmods.com.br | `modloader/Anim de ferimento` |
 | The Exclusion Zone (unofficial fix) | Adds an Area 51-style site near Bayside. Its `countrys_5.col` loses to Proper Fixes, which has priority 60, so only a small tree fix is lost. I skip `CLEO/Properties/Exclusion Zone.ini`, because it needs the Buy Property Mod. | https://www.mixmods.com.br | `modloader/Exclusion Zone` |
+| Cars On Dirt Roads (v1.1.1) | CLEO script. Use the PC classic folder. | https://www.mixmods.com.br | `modloader/Cars On Dirt Roads` |
+| Food Eating Fix (v1.2) | Adds food models for fried chicken, hot dog and donut. It needs Open Limit Adjuster. | https://www.mixmods.com.br | `modloader/Food Eating Fix` |
+| Rain Audio Fix (v1.1) | Adds rain and thunder sounds indoors and replaces the thunder sound. Its `bank_099` sounds overlap the Uncompressed SFX Pack, so add `Rain Audio Fix = 70` under `[Profiles.Default.Priority]` in `modloader.ini`. | https://www.mixmods.com.br/2019/07/rain-audio-fix-novos-sons-para-chuva/ | `modloader/Rain Audio Fix` |
 | More Radar Icons (v2.0) | Adds more radar icons, such as fire and police stations. Needs CLEO+. Set `Enabled = 0` in its `.ini` to turn a type off. | https://www.mixmods.com.br | `modloader/More Radar Icons` |
 
 The Void and Driveby zips come from libertycity, and the others come from MixMods. All of them are CLEO or ASI mods for ModLoader.
@@ -150,6 +152,10 @@ Notes:
 - In the game menu I turn Frame Limiter on, Anti-Aliasing off and Visual FX to High, at 1920x1200.
 - Load the `ntsync` kernel module: `sudo modprobe ntsync`, then `echo ntsync | sudo tee /etc/modules-load.d/ntsync.conf`. Wine 11 uses it when `/dev/ntsync` exists. I did not measure the gain.
 - portablegta moves saves and settings to `~/Games/GTA-SA-game/userfiles`. Copy your old `GTA San Andreas User Files` from the prefix into that folder before the first run.
+- I set `NoRainNoise = 1` and `NoRainSteam = 1` in `MixSets.ini`, because rain cost FPS. I did not measure the gain.
+- I tried Universal Vehicle Lights and removed it. It has no settings file, so I could not turn off its keys (Z, C, X).
+- I removed Loadscreens Definitive. The HD loading screens looked too modern for the old game.
+- Soundize (v06-26) does not work under Proton for me. Its server exits with `Game process is not started`, and the game then crashes. I removed it.
 - Improved Fastloader loaded my last save on start, which left no time to choose. I set `AUTO_LOAD=FALSE` in `imfast.ini`, so the game stops at the main menu.
 - In `VoidWeaponWheel.ini` and `VoidRadioWheel.ini` I set `OpenWheelWithScroll = 0`. The mouse wheel no longer opens a wheel, and only Tab does. The wheels slow the game while open. Set `EnableSlowMotion = 0` to turn that off.
 - Manual DriveBy Refixed needs `NoFixHandsToBars = 1` in `modloader/MixSets/MixSets.ini`. Without it, arms stretch on bikes.
