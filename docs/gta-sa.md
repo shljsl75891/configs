@@ -133,7 +133,6 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | 24h TimeCycle (The Hero) | Loader that lets the game read a 24-hour `timecyc_24h.dat`. Put `timecycle24.asi` in the game root, not in `modloader`. It crashes if any `timecyc.dat` is inside `modloader`. | https://www.mixmods.com.br/2017/08/24h-timecycle-timecyc-dat-de-24-horas/ | game root |
 | Real Linear Graphics (v2.0.2) | Fixes weather and lighting colours, at no FPS cost, according to the author. I use the `(alt)/(color filter)` file, which suits the SkyGfx PS2 filter. Copy its `timecyc_24h.dat` to the game's `data` folder. It replaces my earlier Skyline Timecyc file, so keep only one. Its readme says to set `ps2Modulate=0` in `skygfx1.ini`, and I do. With `ps2Modulate=1` the scenes were too green at night, and a black shape covered part of a cutscene. | https://www.mixmods.com.br/2022/07/real-linear-graphics/ | `data/timecyc_24h.dat` |
 | ImprovedMove (v0.2.2) | Slows the blending between animations, so moves look smoother. CJ walks by default, and you press sprint once to run. I use the default `.ini`. Use the `EN/ImprovedMove` folder. | https://www.mixmods.com.br | `modloader/ImprovedMove` |
-| Animação de Ferimento (Den4ik, 2015) | A shot ped plays an injured animation. It is one CLEO script, `anim_dead.cs`. I did not check how it works with Ragdoll Bullet Physics. | https://www.mixmods.com.br | `modloader/Anim de ferimento` |
 | The Exclusion Zone (unofficial fix) | Adds an Area 51-style site near Bayside. Its `countrys_5.col` loses to Proper Fixes, which has priority 60, so only a small tree fix is lost. I skip `CLEO/Properties/Exclusion Zone.ini`, because it needs the Buy Property Mod. | https://www.mixmods.com.br | `modloader/Exclusion Zone` |
 | Cars On Dirt Roads (v1.1.1) | CLEO script. Use the PC classic folder. | https://www.mixmods.com.br | `modloader/Cars On Dirt Roads` |
 | Food Eating Fix (v1.2) | Adds food models for fried chicken, hot dog and donut. It needs Open Limit Adjuster. | https://www.mixmods.com.br | `modloader/Food Eating Fix` |
@@ -151,7 +150,7 @@ Notes:
 - In the game menu I turn Frame Limiter on, Anti-Aliasing off and Visual FX to High, at 1920x1200.
 - Load the `ntsync` kernel module: `sudo modprobe ntsync`, then `echo ntsync | sudo tee /etc/modules-load.d/ntsync.conf`. Wine 11 uses it when `/dev/ntsync` exists. I did not measure the gain.
 - portablegta moves saves and settings to `~/Games/GTA-SA-game/userfiles`. Copy your old `GTA San Andreas User Files` from the prefix into that folder before the first run.
-- I set `NoRainNoise = 1` and `NoRainSteam = 1` in `MixSets.ini`, because rain cost FPS. I did not measure the gain.
+- I set `NoRainSteam = 1` in `MixSets.ini`, because rain cost FPS. I did not measure the gain. I keep `NoRainNoise = 0`, so the vanilla grain overlay stays during rain.
 - I tried Universal Vehicle Lights and removed it. It has no settings file, so I could not turn off its keys (Z, C, X).
 - I removed Loadscreens Definitive. The HD loading screens looked too modern for the old game.
 - Soundize (v06-26) does not work under Proton for me. Its server exits with `Game process is not started`, and the game then crashes. I removed it.
@@ -183,6 +182,7 @@ RoSA already includes Proper Player Retex v3.2, so keep one copy. The Proper Fix
 ## Troubleshooting
 
 - Black screen blinks and the game closes: install the i386 Vulkan libraries from step 1. Run `PROTON_LOG=1 PROTON_LOG_DIR=/tmp ~/Games/GTA-SA-game/play.sh`, then search `/tmp/steam-*.log` for `Failed to create Vulkan instance`.
+- The mission Mountain Cloud Boys said "take out the remaining enemies" when no enemy was left. It worked after I removed the wound animation script (Animação de Ferimento), so I do not use it.
 - Crash at start after you add mods: delete the ModLoader cache and `gta_sa.set`.
 - Pedestrians vanish when you walk away: they use a short default draw distance. Set `PedDrawDist = 80` in `modloader/MixSets/MixSets.ini`. The default is 60. Lower it if the camera lags.
 - Textures stay blurry for a few seconds after you leave an interior. The game is streaming the large RoSA textures, so wait.
