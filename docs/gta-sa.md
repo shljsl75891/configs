@@ -103,6 +103,7 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | Proper Fixes (about 500 MB, 1.5 GB unpacked) | Fixes map errors: holes, wrong textures, bad collisions and broken objects. | https://www.mixmods.com.br/2022/03/sa-proper-fixes/ | `modloader/Proper Fixes` |
 | GPS Redux v1.5 (single player) | Draws a GTA V-style route line on the minimap to your waypoint. | https://www.mixmods.com.br/2022/10/sa-gps-redux/ | `modloader/GPS Redux` |
 | Proper Player Retex v3.2 | Gives CJ, his clothes and his tattoos sharper textures. It keeps the original model. | https://www.mixmods.com.br/2024/12/proper-player-retex/ | `modloader/Proper Player Retex` |
+| Revamped Vehicle Project (Public, discontinued, 133 of 212 vehicles) | Replaces 133 vehicle models with better ones. It also loads `Data Lines/datalines.txt`, which changes the handling lines of vehicles. It was made for VehFuncs and ImVehFt, which I do not use, so some extra car parts may be missing. It works with `vehiclePipe=Env`. | https://www.mixmods.com.br | `modloader/Revamped Vehicle Project` |
 | Ragdoll Bullet Physics + Fix (`EN` folder) | Peds fall and tumble with real physics when shot or hit. It does not affect CJ. | https://www.mixmods.com.br/2021/09/mod-ragdoll-bullet-physics-fix-fisica-realista/ | `modloader/Ragdoll Bullet Physics` |
 | Real Skybox v1.3.4 | Adds images of real clouds to the sky. I use the author's default settings: `NoLowClouds = 1`, `NoHorizonClouds = 1`, `SkyboxDrawAfter = 1` and `MinDrawDistance = 1100.0`. The game's own clouds are off, which costs a little less than the vanilla clouds. | https://www.mixmods.com.br/2021/06/sa-real-skybox/ | `modloader/Real Skybox` |
 | Real Traffic Fix | Makes traffic drive naturally: cars slow in curves, change lanes less and honk less. | https://www.mixmods.com.br/2022/04/real-traffic-fix/ | `modloader/Real Traffic Fix` |
@@ -125,7 +126,7 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | Spread Fix | One `spreadfix.asi` by Ryosuke839 that changes the weapon spread. | https://www.mixmods.com.br | `modloader/Spread Fix` |
 | Agua HD (Ktn) | A seamless HD water texture. I use the "original particle.txd with water installed" download. It replaces the vanilla `models/particle.txd`, and no other mod of mine ships that file. SkyGfx already fixes the light square near the player. | https://www.mixmods.com.br/2018/09/agua-hd-com-repeticao-perfeita/ | `modloader/Agua HD` |
 | Radar Map by wD D159 (02/2023) | Replaces the mini-map and the pause-menu map with a new map. I use the dark 256 version from `(pc)/(dark)/(256)`. The 512 version is sharper but the radar can go blank at speed. | https://www.mixmods.com.br | `modloader/Radar Map by wD D159` |
-| Ladders (v2.2) | Lets CJ climb ladders with the keys L and I. | https://www.mixmods.com.br | `modloader/Ladders` |
+| Ladders Mod (v1.0.1, Junior_Djjr) | Lets CJ climb ladders at the San Fierro airport and ship. Walk into a ladder and push W or S. It replaces the old Ladders v2.2, which used the keys L and I. It needs CLEO+. | https://www.mixmods.com.br/2022/11/ladders-mod-subir-escadas/ | `modloader/Ladders Mod` |
 | Santa Maria Pier Extended (v0.5.1) | Extends the Santa Maria pier. I merged the low textures and set priority 70 in `modloader.ini`. Its `laxref.col` overrides the copy from Enterable Hidden Interiors. | https://www.mixmods.com.br | `modloader/Santa Maria Pier Extended` |
 | Illuminated Vinewood Sign (PC) | Lights the Vinewood sign at night. | https://www.mixmods.com.br | `modloader/Illuminated Vinewood Sign` |
 | Wind Farm (v1.0.2) | Adds a wind farm to the map. | https://www.mixmods.com.br | `modloader/Wind Farm` |
@@ -145,7 +146,7 @@ Notes:
 
 - The Project2DFX zip also holds an older Open Limit Adjuster. Do not copy it. I use v1.7 from its own page. Never install two copies.
 - SkyGfx must use `buildingPipe=PS2`, which is the default. Proper Fixes needs it.
-- For a steady 60 FPS I set `envMapFarClipMult=0.5` and `grassBackfaceCull=1` in `modloader/SkyGfx/skygfx1.ini`. I keep `vehiclePipe=Env`, because `vehiclePipe=PS2` may have caused the black shape in the Catalina cutscene. I did not prove this. I also removed Revamped Vehicles, VehFuncs and VehDeform to save CPU time.
+- For a steady 60 FPS I set `envMapFarClipMult=0.5` and `grassBackfaceCull=1` in `modloader/SkyGfx/skygfx1.ini`. I keep `vehiclePipe=Env`, because `vehiclePipe=PS2` may have caused the black shape in the Catalina cutscene. I did not prove this. I removed VehFuncs and VehDeform to save CPU time. I later installed the Public version of Revamped Vehicle Project again (see the mod table), and I do not know yet what it costs in FPS.
 - In the game menu I turn Frame Limiter on, Anti-Aliasing off and Visual FX to High, at 1920x1200.
 - Load the `ntsync` kernel module: `sudo modprobe ntsync`, then `echo ntsync | sudo tee /etc/modules-load.d/ntsync.conf`. Wine 11 uses it when `/dev/ntsync` exists. I did not measure the gain.
 - portablegta moves saves and settings to `~/Games/GTA-SA-game/userfiles`. Copy your old `GTA San Andreas User Files` from the prefix into that folder before the first run.
