@@ -135,7 +135,6 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | ImprovedMove (v0.2.2) | Slows the blending between animations, so moves look smoother. CJ walks by default, and you press sprint once to run. I use the default `.ini`. Use the `EN/ImprovedMove` folder. | https://www.mixmods.com.br | `modloader/ImprovedMove` |
 | The Exclusion Zone (unofficial fix) | Adds an Area 51-style site near Bayside. Its `countrys_5.col` loses to Proper Fixes, which has priority 60, so only a small tree fix is lost. I skip `CLEO/Properties/Exclusion Zone.ini`, because it needs the Buy Property Mod. | https://www.mixmods.com.br | `modloader/Exclusion Zone` |
 | Cars On Dirt Roads (v1.1.1) | CLEO script. Use the PC classic folder. | https://www.mixmods.com.br | `modloader/Cars On Dirt Roads` |
-| Food Eating Fix (v1.2) | Adds food models for fried chicken, hot dog and donut. It needs Open Limit Adjuster. | https://www.mixmods.com.br | `modloader/Food Eating Fix` |
 | Urbanize (12-25 Final 1, Medium preset) | Fills the streets with more people, more cars and about 20,000 small props such as bins, benches and hydrants. Copy the zip's `CLEO` folder into the game's `CLEO` folder and its `modloader/Urbanize` folder into `modloader`. Skip `(extras)`. Add `Urbanize = 60` under `[Profiles.Default.Priority]` in `modloader.ini`. It needs CLEO+, Open Limit Adjuster v1.5.9 or newer and SkyGfx Extended. | https://www.mixmods.com.br/2026/02/urbanize/ | `CLEO/Urbanize` and `modloader/Urbanize` |
 | Rain Audio Fix (v1.1) | Adds rain and thunder sounds indoors and replaces the thunder sound. Its `bank_099` sounds overlap the Uncompressed SFX Pack, so add `Rain Audio Fix = 70` under `[Profiles.Default.Priority]` in `modloader.ini`. | https://www.mixmods.com.br/2019/07/rain-audio-fix-novos-sons-para-chuva/ | `modloader/Rain Audio Fix` |
 | More Radar Icons (v2.0) | Adds more radar icons, such as fire and police stations. Needs CLEO+. Set `Enabled = 0` in its `.ini` to turn a type off. | https://www.mixmods.com.br | `modloader/More Radar Icons` |
@@ -183,6 +182,7 @@ RoSA already includes Proper Player Retex v3.2, so keep one copy. The Proper Fix
 
 - Black screen blinks and the game closes: install the i386 Vulkan libraries from step 1. Run `PROTON_LOG=1 PROTON_LOG_DIR=/tmp ~/Games/GTA-SA-game/play.sh`, then search `/tmp/steam-*.log` for `Failed to create Vulkan instance`.
 - The mission Mountain Cloud Boys said "take out the remaining enemies" when no enemy was left. It worked after I removed the wound animation script (Animação de Ferimento), so I do not use it.
+- I tried Food Eating Fix and removed it. It did not work well enough to keep.
 - Crash at start after you add mods: delete the ModLoader cache and `gta_sa.set`.
 - Pedestrians vanish when you walk away: they use a short default draw distance. Set `PedDrawDist = 80` in `modloader/MixSets/MixSets.ini`. The default is 60. Lower it if the camera lags.
 - Textures stay blurry for a few seconds after you leave an interior. The game is streaming the large RoSA textures, so wait.
