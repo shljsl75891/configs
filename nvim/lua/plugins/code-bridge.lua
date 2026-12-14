@@ -80,6 +80,7 @@ return {
 				window_name = "pi",
 				switch_to_target = true,
 				find_node_process = false,
+				always_copy_to_clipboard = false,
 			},
 			chat = {
 				model = "anthropic/claude-haiku-5-5",
