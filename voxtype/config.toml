@@ -1,5 +1,10 @@
 state_file = "auto"
 
+# Default is 60 s. Groq caps uploads at 25 MB. 16 kHz mono 16-bit WAV is
+# about 32 KB/s, so 25 MB is about 13 min. 300 s leaves a wide margin.
+[audio]
+max_duration_secs = 300
+
 # Use sway keybinds instead of the built-in evdev hotkey.
 [hotkey]
 enabled = false
