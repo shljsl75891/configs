@@ -1,5 +1,41 @@
 return {
 	{
+		"MeanderingProgrammer/render-markdown.nvim",
+		ft = { "markdown" },
+		dependencies = {
+			"nvim-treesitter/nvim-treesitter",
+			"nvim-mini/mini.icons",
+		},
+		keys = {
+			{
+				"<leader>mr",
+				"<cmd>RenderMarkdown buf_toggle<cr>",
+				ft = "markdown",
+				desc = "Toggle [R]ender markdown",
+			},
+		},
+		---@module 'render-markdown'
+		---@type render.md.UserConfig
+		opts = { anti_conceal = { enabled = false } },
+	},
+	{
+		"sotte/presenting.nvim",
+		cmd = "Presenting",
+		keys = {
+			{
+				"<leader>mp",
+				function()
+					local presenting = require("presenting")
+					presenting.config.options.width = math.floor(vim.o.columns * 0.75)
+					presenting.toggle()
+				end,
+				ft = "markdown",
+				desc = "Start [P]resentation",
+			},
+		},
+		opts = {},
+	},
+	{
 		"iamcco/markdown-preview.nvim",
 		ft = { "markdown" },
 		build = ":call mkdp#util#install()",

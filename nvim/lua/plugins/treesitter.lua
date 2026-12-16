@@ -16,7 +16,13 @@ return {
 		},
 		config = function(_, opts)
 			require("nvim-treesitter").setup(opts)
-			require("nvim-treesitter").install({ "regex" })
+			require("nvim-treesitter").install({
+				"regex",
+				"markdown",
+				"markdown_inline",
+				"html",
+				"yaml",
+			})
 			vim.api.nvim_create_autocmd("FileType", {
 				pattern = "*",
 				callback = function(args)
