@@ -16,7 +16,11 @@ return {
 		},
 		---@module 'render-markdown'
 		---@type render.md.UserConfig
-		opts = { anti_conceal = { enabled = false } },
+		opts = {
+			anti_conceal = { enabled = false },
+			-- Let snacks.image find mermaid fences and draw them
+			code = { disable = { "mermaid" } },
+		},
 	},
 	{
 		"sotte/presenting.nvim",
