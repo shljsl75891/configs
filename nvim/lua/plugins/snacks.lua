@@ -5,7 +5,19 @@ return {
 		priority = 800,
 		opts = {
 			bigfile = { enabled = true, notify = false, size = 800 * 1024 },
-			image = { enabled = true },
+			image = {
+				enabled = true,
+				convert = {
+					-- Ubuntu AppArmor blocks the Chromium sandbox, so mmdc needs a puppeteer config.
+					mermaid = function()
+						local theme = vim.o.background == "light" and "neutral" or "dark"
+						return {
+							"-p", vim.fn.expand("~/.config/mmdc-puppeteer.json"),
+							"-i", "{src}", "-o", "{file}", "-b", "transparent", "-t", theme, "-s", "{scale}",
+						}
+					end,
+				},
+			},
 			rename = { enabled = true },
 			quickfile = { enabled = true },
 			indent = {
