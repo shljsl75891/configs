@@ -30,7 +30,7 @@ return {
 				"<leader>mp",
 				function()
 					local presenting = require("presenting")
-					presenting.config.options.width = math.floor(vim.o.columns * 0.75)
+					presenting.config.options.width = math.floor(vim.o.columns * 0.9)
 					presenting.toggle()
 				end,
 				ft = "markdown",
