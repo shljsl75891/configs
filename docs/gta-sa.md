@@ -45,7 +45,7 @@ Get `umu-run` (the zipapp) from the [umu-launcher releases](https://github.com/O
 Get GE-Proton from the [GE-Proton releases](https://github.com/GloriousEggroll/proton-ge-custom/releases). Download the `-x86_64.tar.gz` file and its `.sha512sum` file. The latest asset can be the aarch64 build, so check the name. Run `sha512sum -c` on the file, then:
 
 ```bash
-tar -xf GE-Proton11-16-x86_64.tar.gz -C ~/Games
+tar -xf GE-Proton11-19-x86_64.tar.gz -C ~/Games
 ```
 
 ## 4. Add the launcher
@@ -55,7 +55,7 @@ Put this in `~/Games/GTA-SA-game/play.sh` and run `chmod +x` on it.
 ```sh
 #!/bin/sh
 cd "$(dirname "$(readlink -f "$0")")" || exit 1
-export WINEPREFIX="$HOME/Games/prefix" PROTONPATH="$HOME/Games/GE-Proton11-16" GAMEID=umu-12120 \
+export WINEPREFIX="$HOME/Games/prefix" PROTONPATH="$HOME/Games/GE-Proton11-19-x86_64" GAMEID=umu-12120 PROTON_NO_NTSYNC=1 \
        WINEDLLOVERRIDES="vorbisFile,vorbisHooked=n,b" \
        DXVK_CONFIG_FILE="$PWD/dxvk.conf"
 exec "$HOME/.local/bin/umu-run" gta_sa.exe
@@ -63,6 +63,7 @@ exec "$HOME/.local/bin/umu-run" gta_sa.exe
 
 Create `~/Games/GTA-SA-game/dxvk.conf` with one line, `d3d9.presentInterval = 1`. It turns on vsync for the 60 Hz screen. Framerate Vigilante is the only frame limiter, so do not set `DXVK_FRAME_RATE`.
 
+- `PROTON_NO_NTSYNC=1` turns NTSync off. I added it while I look for a freeze on the second save load. No freeze has shown up since, but I have not proved that this is the fix.
 - `WINEDLLOVERRIDES` loads the ASI loader that the mods need.
 - The in-game Frame Limiter (menu) and Framerate Vigilante cap the frame rate at 60, so no DXVK cap is set. Keep the Frame Limiter ON. To see FPS, start with `DXVK_HUD=fps,frametimes gta-sa`.
 - `DXVK_CONFIG_FILE` points to the DXVK options file. It is empty by default.
@@ -105,9 +106,10 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | Restored Unused Peds | Adds back about 20 peds that Rockstar cut, such as Grove and Ballas members, Texas desert peds and airport workers. Some have their own voices. It needs Open Limit Adjuster. | https://www.mixmods.com.br/2022/07/sa-restore-unused-peds/ | `modloader/Restored Unused Peds` |
 | Peds Run Fix | Fixes the run animation of some peds. It replaces `animgrp.dat`. | https://www.mixmods.com.br/gta-sa/sade-to-sa/ | `modloader/Ped Run Fix` |
 | Peds Extender | Lets the cut taxi driver, country deputy and SF and LV motorbike cops spawn. It also puts soldiers in military zones and swaps the wrong default ped (MALE01) in taxis, trains, tractors and gangs for a fitting one. | https://www.mixmods.com.br/2022/08/peds-extender/ | `modloader/Peds Extender` |
-| Proper Characters Retex HD | Gives 133 original peds sharper textures. It changes only `.txd` files, so it keeps the original look and costs little. 59 of its files share names with Original Peds Vary, so I add `Proper Characters Retex HD = 70` under `[Profiles.Default.Priority]` in `modloader/modloader.ini`. This way the HD textures win. | https://www.mixmods.com.br/2022/07/sa-proper-characters-retex-hd-peds-remaster/ | `modloader/Proper Characters Retex HD` |
 | Proper Player Retex v3.2 | Gives CJ, his clothes and his tattoos sharper textures. It keeps the original model. | https://www.mixmods.com.br/2024/12/proper-player-retex/ | `modloader/Proper Player Retex` |
 | Ragdoll Bullet Physics + Fix (`EN` folder) | Peds fall and tumble with real physics when shot or hit. It does not affect CJ. | https://www.mixmods.com.br/2021/09/mod-ragdoll-bullet-physics-fix-fisica-realista/ | `modloader/Ragdoll Bullet Physics` |
+| PedSkills v2.2 (`fixes, not hard` ini) | Gives peds weapon skills, so NPCs aim and shoot like the player. I use the preset that keeps the fixes and near-vanilla difficulty. | https://www.mixmods.com.br/2022/08/pedskills/ | `modloader/PedSkills` |
+| Throw Rotate Fix v2.0 | Stops grenades and Molotovs from spinning in the air. It needs CLEO+. | https://www.mixmods.com.br/2022/08/throw-rotate-fix-molotov-granada-rodando-no-ar/ | `modloader/Throw Rotate Fix` |
 | Real Skybox v1.3.4 | Adds images of real clouds to the sky. I use the author's default settings: `NoLowClouds = 1`, `NoHorizonClouds = 1`, `SkyboxDrawAfter = 1` and `MinDrawDistance = 1100.0`. The game's own clouds are off, which costs a little less than the vanilla clouds. | https://www.mixmods.com.br/2021/06/sa-real-skybox/ | `modloader/Real Skybox` |
 | Real Traffic Fix | Makes traffic drive naturally: cars slow in curves, change lanes less and honk less. | https://www.mixmods.com.br/2022/04/real-traffic-fix/ | `modloader/Real Traffic Fix` |
 | Void Weapon Wheel 1.5 | Hold Tab or Q to open a GTA V-style weapon wheel and pick with the mouse. | https://libertycity.net/files/gta-san-andreas/211490-void-weapon-wheel.html | `modloader/VoidWeaponWheel_1.5` |
@@ -136,7 +138,7 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | Wind Farm (v1.0.2) | Adds a wind farm to the map. | https://www.mixmods.com.br | `modloader/Wind Farm` |
 | Beach Club Safehouse | Adds a beach club safehouse. I merged the LOD vegetation. Without the Buy Property mod you cannot buy or save there. | https://www.mixmods.com.br | `modloader/Beach Club Safehouse` |
 | 24h TimeCycle (The Hero) | Loader that lets the game read a 24-hour `timecyc_24h.dat`. Put `timecycle24.asi` in the game root, not in `modloader`. It crashes if any `timecyc.dat` is inside `modloader`. | https://www.mixmods.com.br/2017/08/24h-timecycle-timecyc-dat-de-24-horas/ | game root |
-| Real Linear Graphics (v2.0.2) | Fixes weather and lighting colours, at no FPS cost, according to the author. I use the `(alt)/(color filter)` file, which suits the SkyGfx PS2 filter. Copy its `timecyc_24h.dat` to the game's `data` folder. It replaces my earlier Skyline Timecyc file, so keep only one. Its readme says to set `ps2Modulate=0` in `skygfx1.ini`, and I do. With `ps2Modulate=1` the scenes were too green at night, and a black shape covered part of a cutscene. | https://www.mixmods.com.br/2022/07/real-linear-graphics/ | `data/timecyc_24h.dat` |
+| Real Linear Graphics (v2.6) | Fixes weather and lighting colours, at no FPS cost, according to the author. I use the `(alt)/(color filter)` file, which suits the SkyGfx PS2 filter. Copy its `timecyc_24h.dat` to the game's `data` folder. It replaces my earlier Skyline Timecyc file, so keep only one. Its readme says to set `ps2Modulate=0` in `skygfx1.ini`, and I do. With `ps2Modulate=1` the scenes were too green at night, and a black shape covered part of a cutscene. | https://www.mixmods.com.br/2022/07/real-linear-graphics/ | `data/timecyc_24h.dat` |
 | ImprovedMove (v0.2.2) | Slows the blending between animations, so moves look smoother. CJ walks by default, and you press sprint once to run. I use the default `.ini`. Use the `EN/ImprovedMove` folder. | https://www.mixmods.com.br | `modloader/ImprovedMove` |
 | The Exclusion Zone (unofficial fix) | Adds an Area 51-style site near Bayside. Its `countrys_5.col` loses to Proper Fixes, which has priority 60, so only a small tree fix is lost. I skip `CLEO/Properties/Exclusion Zone.ini`, because it needs the Buy Property Mod. | https://www.mixmods.com.br | `modloader/Exclusion Zone` |
 | Cars On Dirt Roads (v1.1.1) | CLEO script. Use the PC classic folder. | https://www.mixmods.com.br | `modloader/Cars On Dirt Roads` |
@@ -186,6 +188,9 @@ RoSA already includes Proper Player Retex v3.2, so keep one copy. The Proper Fix
 
 ## Troubleshooting
 
+- The log said `Too many objects without modelinfo structures` 22 times. I raised `ExtraObjectsDir` from 512 to 1024 in the `[SALIMITS]` section of `modloader/Open Limit Adjuster/III.VC.SA.LimitAdjuster.ini`, and the warning is gone.
+- I skipped Collision Interiors Fix. Proper Fixes already has newer versions of all its collision files, and a loose file would replace them. I also skipped Drive Thru Cutscene Fix, because ModLoader cannot load files for `cuts.img`.
+- I removed Proper Characters Retex HD, because RoSA already has these textures. I also deleted `lan2office.txd` from Enterable Hidden Interiors for the same reason. Its other two textures hold extra files, so I keep them.
 - Black screen blinks and the game closes: install the i386 Vulkan libraries from step 1. Run `PROTON_LOG=1 PROTON_LOG_DIR=/tmp ~/Games/GTA-SA-game/play.sh`, then search `/tmp/steam-*.log` for `Failed to create Vulkan instance`.
 - The mission Mountain Cloud Boys said "take out the remaining enemies" when no enemy was left. It worked after I removed the wound animation script (Animação de Ferimento), so I do not use it.
 - I tried Food Eating Fix and removed it. It did not work well enough to keep.
