@@ -21,8 +21,6 @@
   "nvim-lspconfig": { "branch": "master", "commit": "69e09c3172550c5c345ebdde6e57e9967733c0d9" },
   "nvim-treesitter": { "branch": "main", "commit": "7691d6af4e970f33c80369e25bd151c62b21d04d" },
   "nvim-treesitter-context": { "branch": "master", "commit": "9606338fcfa98093a17146567ca1a7dfc06fa999" },
-  "presenting.nvim": { "branch": "main", "commit": "1b3cbf2ad1b1684a80f42bee368f2f1848aef6d3" },
-  "render-markdown.nvim": { "branch": "main", "commit": "d0eec75532054052517b493f70d9e804fb40a35c" },
   "schemastore.nvim": { "branch": "main", "commit": "9af67c7f3b059857c51b0d663c0d6eb8182e8b94" },
   "snacks.nvim": { "branch": "main", "commit": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e" },
   "vim-dadbod": { "branch": "master", "commit": "6d1d41da4873a445c5605f2005ad2c68c99d8770" },
