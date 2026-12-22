@@ -13,7 +13,13 @@
     },
     "chrome-devtools": {
       "command": "npx",
-      "args": ["-y", "chrome-devtools-mcp@latest"]
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--autoConnect",
+        "--userDataDir",
+        "/home/sahil.jassal/.config/BraveSoftware/Brave-Origin"
+      ]
     }
   }
 }
