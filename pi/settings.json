@@ -1,11 +1,11 @@
 {
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "theme": "gruvbox-dark-hard",
   "quietStartup": "header",
   "defaultProvider": "anthropic",
   "modeModels": {
-    "plan": "anthropic/claude-opus-5-5",
-    "build": "anthropic/claude-sonnet-5-5"
+    "plan": "anthropic/claude-opus-5-6",
+    "build": "anthropic/claude-sonnet-5-6"
   },
   "compaction": {
     "enabled": false
@@ -95,9 +95,9 @@
     "+codemode"
   ],
   "modelThinkingLevels": {
-    "anthropic/claude-opus-5-5": "low",
     "anthropic/claude-haiku-5-5": "medium",
-    "anthropic/claude-sonnet-5-5": "low"
+    "anthropic/claude-opus-5-6": "low",
+    "anthropic/claude-sonnet-5-6": "medium"
   },
   "radiusIntroShown": true
 }
