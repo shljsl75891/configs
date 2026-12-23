@@ -58,7 +58,13 @@ cd "$(dirname "$(readlink -f "$0")")" || exit 1
 export WINEPREFIX="$HOME/Games/prefix" PROTONPATH="$HOME/Games/GE-Proton11-19-x86_64" GAMEID=umu-12120 PROTON_NO_NTSYNC=1 \
        WINEDLLOVERRIDES="vorbisFile,vorbisHooked=n,b" \
        DXVK_CONFIG_FILE="$PWD/dxvk.conf"
-exec "$HOME/.local/bin/umu-run" gta_sa.exe
+# Keep the logs of each run, because the game rewrites them on every start.
+run="runs/$(date +%F_%H-%M-%S)"
+mkdir -p "$run"
+"$HOME/.local/bin/umu-run" gta_sa.exe >"$run/umu.log" 2>&1
+echo "exit code: $?" >>"$run/umu.log"
+cp -f modloader/modloader.log cleo.log "modloader/Proper Streaming"/*.log "$run/" 2>/dev/null
+ls -dt runs/*/ | tail -n +11 | xargs -r rm -rf
 ```
 
 Create `~/Games/GTA-SA-game/dxvk.conf` with one line, `d3d9.presentInterval = 1`. It turns on vsync for the 60 Hz screen. Framerate Vigilante is the only frame limiter, so do not set `DXVK_FRAME_RATE`.
@@ -109,6 +115,10 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | Proper Player Retex v3.2 | Gives CJ, his clothes and his tattoos sharper textures. It keeps the original model. | https://www.mixmods.com.br/2024/12/proper-player-retex/ | `modloader/Proper Player Retex` |
 | Ragdoll Bullet Physics + Fix (`EN` folder) | Peds fall and tumble with real physics when shot or hit. It does not affect CJ. | https://www.mixmods.com.br/2021/09/mod-ragdoll-bullet-physics-fix-fisica-realista/ | `modloader/Ragdoll Bullet Physics` |
 | PedSkills v2.2 (`fixes, not hard` ini) | Gives peds weapon skills, so NPCs aim and shoot like the player. I use the preset that keeps the fixes and near-vanilla difficulty. | https://www.mixmods.com.br/2022/08/pedskills/ | `modloader/PedSkills` |
+| Glowing Pickups v1.0.3 (kagikn) | Adds a coloured glow to pickups such as weapons, health and armor. I use the default `.ini`. | https://www.mixmods.com.br/gta-sa/ | `modloader/Glowing Pickups` |
+| Reload Mod Fixed (Junior_Djjr, fixed by GillianMC) | Adds an R key to reload on demand. It needs CLEO+. I set `RealisticReload = 0` and `KeepNoAmmo = 0`, because the defaults throw away the bullets in your clip and force a reload when it is empty. | https://www.mixmods.com.br/2019/07/reload-mod-by-junior_djjr-recarregar-armas/ | `modloader/Reload Mod` |
+| Robbery Mod (Irsis, unofficial fix 2 by Junior_Djjr) | Lets you rob a 24/7 store: walk in and aim at the seller. It needs CLEO. | https://www.mixmods.com.br/gta-sa/ | `modloader/Robbery Mod` |
+| Proper Vehicle Damage v0.6 | Dents cars where they are hit, and loose panels and bumpers can fall off. I set `WheelDetach = 1` in its `.ini` so that hard impacts can break wheels off. Type `PVD` in game to open its settings. | https://www.mixmods.com.br/gta-sa/ | `modloader/Proper Vehicle Damage` |
 | Throw Rotate Fix v2.0 | Stops grenades and Molotovs from spinning in the air. It needs CLEO+. | https://www.mixmods.com.br/2022/08/throw-rotate-fix-molotov-granada-rodando-no-ar/ | `modloader/Throw Rotate Fix` |
 | Real Skybox v1.3.4 | Adds images of real clouds to the sky. I use the author's default settings: `NoLowClouds = 1`, `NoHorizonClouds = 1`, `SkyboxDrawAfter = 1` and `MinDrawDistance = 1100.0`. The game's own clouds are off, which costs a little less than the vanilla clouds. | https://www.mixmods.com.br/2021/06/sa-real-skybox/ | `modloader/Real Skybox` |
 | Real Traffic Fix | Makes traffic drive naturally: cars slow in curves, change lanes less and honk less. | https://www.mixmods.com.br/2022/04/real-traffic-fix/ | `modloader/Real Traffic Fix` |
@@ -142,7 +152,7 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | ImprovedMove (v0.2.2) | Slows the blending between animations, so moves look smoother. CJ walks by default, and you press sprint once to run. I use the default `.ini`. Use the `EN/ImprovedMove` folder. | https://www.mixmods.com.br | `modloader/ImprovedMove` |
 | The Exclusion Zone (unofficial fix) | Adds an Area 51-style site near Bayside. Its `countrys_5.col` loses to Proper Fixes, which has priority 60, so only a small tree fix is lost. I skip `CLEO/Properties/Exclusion Zone.ini`, because it needs the Buy Property Mod. | https://www.mixmods.com.br | `modloader/Exclusion Zone` |
 | Cars On Dirt Roads (v1.1.1) | CLEO script. Use the PC classic folder. | https://www.mixmods.com.br | `modloader/Cars On Dirt Roads` |
-| Urbanize (12-25 Final 1, Medium preset) | Fills the streets with more people, more cars and about 20,000 small props such as bins, benches and hydrants. Copy the zip's `CLEO` folder into the game's `CLEO` folder and its `modloader/Urbanize` folder into `modloader`. Skip `(extras)`. Add `Urbanize = 60` under `[Profiles.Default.Priority]` in `modloader.ini`. It needs CLEO+, Open Limit Adjuster v1.5.9 or newer and SkyGfx Extended. | https://www.mixmods.com.br/2026/02/urbanize/ | `CLEO/Urbanize` and `modloader/Urbanize` |
+| Urbanize (12-25 Final 1, High preset: `Density = 1.3`, `PedPopulationMult = 4.0`, `VehPopulationMult = 2.0`) | Fills the streets with more people, more cars and about 20,000 small props such as bins, benches and hydrants. Copy the zip's `CLEO` folder into the game's `CLEO` folder and its `modloader/Urbanize` folder into `modloader`. Skip `(extras)`. Add `Urbanize = 60` under `[Profiles.Default.Priority]` in `modloader.ini`. It needs CLEO+, Open Limit Adjuster v1.5.9 or newer and SkyGfx Extended. | https://www.mixmods.com.br/2026/02/urbanize/ | `CLEO/Urbanize` and `modloader/Urbanize` |
 | Rain Audio Fix (v1.1) | Adds rain and thunder sounds indoors and replaces the thunder sound. Its `bank_099` sounds overlap the Uncompressed SFX Pack, so add `Rain Audio Fix = 70` under `[Profiles.Default.Priority]` in `modloader.ini`. | https://www.mixmods.com.br/2019/07/rain-audio-fix-novos-sons-para-chuva/ | `modloader/Rain Audio Fix` |
 | More Radar Icons (v2.0) | Adds more radar icons, such as fire and police stations. Needs CLEO+. Set `Enabled = 0` in its `.ini` to turn a type off. | https://www.mixmods.com.br | `modloader/More Radar Icons` |
 
@@ -168,7 +178,7 @@ Notes:
 - Real Skybox, Real Traffic Fix, the wheels and DriveBy loaded without trouble.
 - Urbanize needs the `Urbanize = 60` priority line. Without it, my car kept hitting things I could not see in the road in San Fierro, near the footpaths. Other users report the same problem in the comments on the author's Patreon, and two of them fixed it with priority 60. I do not know why the line helps. Urbanize also crashed with the old SkyGfx 4.2b, so it needs SkyGfx Extended.
 - In `modloader/MixSets/MixSets.ini` I use the "Fixes (DEFAULT)" file and set `FPSlimit = -1`. Framerate Vigilante (`FPSlimit = 60`) already caps the frame rate. I also set `FxEmissionRateShare = 1`, which keeps smoke and sparks at the Medium rate while Visual FX stays High.
-- I changed these lines in `modloader/Project2DFX/SALodLights.ini` to stop stutter when I turn the camera: `LODObjectsDrawDistance = 500.0`, `GenericObjectsDrawDistance = 1.0`, `VegetationDrawDistance = 1.0`. For a shorter, hazier view, also set Options, Display Setup, Advanced, Draw Distance to about a third or half. With RoSA I use `LODObjectsDrawDistance = 1000.0`. A value of 1500.0 was longer but heavier. For a steady 60 FPS I also set `doRadiosity=0` in `modloader/SkyGfx/skygfx1.ini` and `iNumSubsteps = 3` in `modloader/Ragdoll Bullet Physics/RagDoll_physics.ini`.
+- I changed these lines in `modloader/Project2DFX/SALodLights.ini` to stop stutter when I turn the camera: `LODObjectsDrawDistance = 500.0`, `GenericObjectsDrawDistance = 1.0`, `VegetationDrawDistance = 1.0`. For a shorter, hazier view, also set Options, Display Setup, Advanced, Draw Distance to about a third or half. With RoSA I now use `LODObjectsDrawDistance = 1300.0`. If the game lags, go back to 1000.0. A value of 1500.0 was longer but heavier. Do not set `RenderLodLights = 0`, because the game then crashes at start. For a steady 60 FPS I also set `doRadiosity=0` in `modloader/SkyGfx/skygfx1.ini` and `iNumSubsteps = 3` in `modloader/Ragdoll Bullet Physics/RagDoll_physics.ini`.
 - In `modloader/GPS Vanilla Plus/SA.GPS.CONF.ini` I set `displayDistance = 1` to show the distance counter, `lineWidth = 2.5` for a thicker line and `enableLog = 0`. `respectTrafficLaneDirection = 1` and `trackMovingTargets = 1` were already the defaults. Set a waypoint on the pause-menu map to see the route line on the minimap.
 - The SkyGfx orange filter is the PS2 look. Set `colorFilter=PC` in `modloader/SkyGfx/skygfx1.ini` for normal colours. Press F11 in game to reload it.
 - For a game folder backup, run `tar -cf - GTA-SA-game | zstd -3 -T0 -o GTA-SA-game.backup.tar.zst` in `~/Games`.
@@ -184,7 +194,7 @@ RoSA Evolved is a free HD texture pack for the world. The page says it is only a
 5. RoSA needs at least 1024 MB of streaming memory. Replace `modloader/Proper Streaming/ProperStreaming.ini` with the file from `(settings)/Z - (for RoSA Evolved)` in the Proper Streaming zip. It sets `StreamMemoryForced = 2048`. Remove Improved Streaming first, because the two mods conflict. An earlier try with Proper Streaming v1.3 froze the game twice, with the main thread stuck at 100% CPU, so I went back to Improved Streaming then. I did not prove that it caused the freezes. I now use v1.3.1. A 60-second test launch loaded it and the 64-bit program ran, but I have not played a long session yet. If the game freezes, put Improved Streaming back.
 6. Run `gta-sa`. The first start loads the HD textures and takes longer.
 
-RoSA already includes Proper Player Retex v3.2, so keep one copy. The Proper Fixes readme asks for SkyGfx Extended or Proper Shaders, so I use SkyGfx Extended. In its `skygfx1.ini` I set `stochasticTexturing=0`, `detailMaps=0`, `vehiclePipe=Env`, `ps2Modulate=0`, `sunGlare=0`, `neoWaterDrops=0`, `lightningIlluminatesWorld=0` and `colorFilter=PS2`. If the game lags, delete the two RoSA folders, restore the normal Proper Fixes and the Improved Streaming mod, and remove the priority line.
+RoSA already includes Proper Player Retex v3.2, so keep one copy. The Proper Fixes readme asks for SkyGfx Extended or Proper Shaders, so I use SkyGfx Extended. In its `skygfx1.ini` I set `stochasticTexturing=0`, `detailMaps=1`, `vehiclePipe=Env`, `ps2Modulate=0`, `sunGlare=1`, `neoWaterDrops=0`, `lightningIlluminatesWorld=0` and `colorFilter=PS2`. If the game lags, delete the two RoSA folders, restore the normal Proper Fixes and the Improved Streaming mod, and remove the priority line.
 
 ## Troubleshooting
 
