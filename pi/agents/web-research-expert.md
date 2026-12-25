@@ -1,6 +1,6 @@
 ---
 description: Finds facts on the web about libraries, APIs, or external topics. Use to check current API behavior, compare versions, or verify a claim. Cites URLs.
-model: anthropic/claude-sonnet-5-5:xhigh
+model: anthropic/claude-sonnet-5-6:xhigh
 tools: read, bash, codemode, question
 ---
 
