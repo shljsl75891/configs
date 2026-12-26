@@ -58,6 +58,11 @@ cd "$(dirname "$(readlink -f "$0")")" || exit 1
 export WINEPREFIX="$HOME/Games/prefix" PROTONPATH="$HOME/Games/GE-Proton11-19-x86_64" GAMEID=umu-12120 PROTON_NO_NTSYNC=1 \
        WINEDLLOVERRIDES="vorbisFile,vorbisHooked=n,b" \
        DXVK_CONFIG_FILE="$PWD/dxvk.conf"
+# Kill leftovers of a game that Sway closed with Super+Q. A stale Proper Streaming
+# server or wineserver can make the next start crash. The [x] trick keeps pkill
+# from matching this script.
+pkill -f "[g]ta_sa.exe"; pkill -f "[P]roperStreaming64.exe"; pkill -x wineserver
+sleep 2
 # Keep the logs of each run, because the game rewrites them on every start.
 run="runs/$(date +%F_%H-%M-%S)"
 mkdir -p "$run"
@@ -107,7 +112,7 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | Proper Streaming v1.3.1 (RoSA ini) | Replaces Improved Streaming. Keeps textures in a separate 64-bit program (`ProperStreaming64.exe`), shows distant textures at low resolution first, stores equal textures once and preloads LODs. That means less game RAM, fewer blue holes and less stutter. | https://www.mixmods.com.br/2026/12/proper-streaming/ | `modloader/Proper Streaming` |
 | portablegta | Keeps saves and settings inside the game folder. | http://www.mixmods.com.br/2018/07/portablegta-change-saves-folder.html | `modloader/PortableGTA` |
 | MixSets | Fixes bugs and gives one `.ini` for many game settings, such as anisotropic filtering. | https://www.mixmods.com.br/2019/08/mod-mixsets.html | `modloader/MixSets` |
-| Proper Fixes (about 500 MB, 1.5 GB unpacked) | Fixes map errors: holes, wrong textures, bad collisions and broken objects. | https://www.mixmods.com.br/2022/03/sa-proper-fixes/ | `modloader/Proper Fixes` |
+| Proper Fixes (about 500 MB, 1.5 GB unpacked) | Fixes map errors: holes, wrong textures, bad collisions and broken objects. Use the "for RoSA Evolved" download and never use it without RoSA, because the load then hangs. Get the 22/12/26 hotfix or newer: older builds froze the cutscene of the mission Stowaway. | https://www.mixmods.com.br/2022/03/sa-proper-fixes/ | `modloader/Proper Fixes` |
 | GPS Vanilla Plus v1.1 | Draws a route line on the minimap and the pause map: game red (180, 25, 29) to your waypoint, game cream (226, 192, 99) to mission targets (I changed the default cyan and pink in `[Custom Colors]` to the colours the game uses for its own blips; the mod has only these two colours). It is a fork of GPS Redux that finds a new route after a missed turn. It has no routes on boats. It replaces GPS Redux, so do not install both. | https://libertycity.net/files/gta-san-andreas/248672-vanilla-gps-plus.html | `modloader/GPS Vanilla Plus` |
 | Restored Unused Peds | Adds back about 20 peds that Rockstar cut, such as Grove and Ballas members, Texas desert peds and airport workers. Some have their own voices. It needs Open Limit Adjuster. | https://www.mixmods.com.br/2022/07/sa-restore-unused-peds/ | `modloader/Restored Unused Peds` |
 | Peds Run Fix | Fixes the run animation of some peds. It replaces `animgrp.dat`. | https://www.mixmods.com.br/gta-sa/sade-to-sa/ | `modloader/Ped Run Fix` |
@@ -142,7 +147,7 @@ The Essentials Pack does not include these. I download each from its MixMods pag
 | Santa Maria Pier Extended (v0.5.1) | Extends the Santa Maria pier. I merged the low textures and set priority 70 in `modloader.ini`. Its `laxref.col` overrides the copy from Enterable Hidden Interiors. | https://www.mixmods.com.br | `modloader/Santa Maria Pier Extended` |
 | Illuminated Vinewood Sign (PC) | Lights the Vinewood sign at night. | https://www.mixmods.com.br | `modloader/Illuminated Vinewood Sign` |
 | Wind Farm (v1.0.2) | Adds a wind farm to the map. | https://www.mixmods.com.br | `modloader/Wind Farm` |
-| Beach Club Safehouse | Adds a beach club safehouse. I merged the LOD vegetation. Without the Buy Property mod you cannot buy or save there. | https://www.mixmods.com.br | `modloader/Beach Club Safehouse` |
+| Beach Club Safehouse | Adds a beach club safehouse. I merged the LOD vegetation. Without the Buy Property mod you cannot buy or save there. Its map file uses three distant tree models that only Proper Fixes defines, so the game crashes at load without Proper Fixes. | https://www.mixmods.com.br | `modloader/Beach Club Safehouse` |
 | 24h TimeCycle (The Hero) | Loader that lets the game read a 24-hour `timecyc_24h.dat`. Put `timecycle24.asi` in the game root, not in `modloader`. It crashes if any `timecyc.dat` is inside `modloader`. | https://www.mixmods.com.br/2017/08/24h-timecycle-timecyc-dat-de-24-horas/ | game root |
 | Real Linear Graphics (v2.6) | Fixes weather and lighting colours, at no FPS cost, according to the author. I use the `(alt)/(color filter)` file, which suits the SkyGfx PS2 filter. Copy its `timecyc_24h.dat` to the game's `data` folder. It replaces my earlier Skyline Timecyc file, so keep only one. Its readme says to set `ps2Modulate=0` in `skygfx1.ini`, and I do. With `ps2Modulate=1` the scenes were too green at night, and a black shape covered part of a cutscene. | https://www.mixmods.com.br/2022/07/real-linear-graphics/ | `data/timecyc_24h.dat` |
 | ImprovedMove (v0.2.2) | Slows the blending between animations, so moves look smoother. CJ walks by default, and you press sprint once to run. I use the default `.ini`. Use the `EN/ImprovedMove` folder. | https://www.mixmods.com.br | `modloader/ImprovedMove` |
@@ -199,6 +204,8 @@ RoSA already includes Proper Player Retex v3.2, so keep one copy. The Proper Fix
 - I removed Proper Characters Retex HD, because RoSA already has these textures. I also deleted `lan2office.txd` from Enterable Hidden Interiors for the same reason. Its other two textures hold extra files, so I keep them.
 - Black screen blinks and the game closes: install the i386 Vulkan libraries from step 1. Run `PROTON_LOG=1 PROTON_LOG_DIR=/tmp ~/Games/GTA-SA-game/play.sh`, then search `/tmp/steam-*.log` for `Failed to create Vulkan instance`.
 - The mission Mountain Cloud Boys said "take out the remaining enemies" when no enemy was left. It worked after I removed the wound animation script (Animação de Ferimento), so I do not use it.
+- The cutscene of the mission Stowaway froze the game. I took mods out until only RoSA and Proper Fixes were left, and the freeze stayed with Proper Fixes. The author's page lists a hotfix from 22/12/26 for this freeze, so I download Proper Fixes again to get it.
+- Super+Q in Sway closes only the game window. Wine processes can stay behind and I got crashes on the next start, so `play.sh` kills them first.
 - I tried Food Eating Fix and removed it. It did not work well enough to keep.
 - I tried Awesome IFP and removed it. The game froze while it loaded.
 - I removed Restore Stealth Voices. The game crashed inside CLEO+ while it loaded scripts, and this was the newest script mod. I did not prove that it caused the crash.
