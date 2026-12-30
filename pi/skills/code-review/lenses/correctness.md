@@ -16,6 +16,7 @@ Goal: find behavior bugs — logic that will do the wrong thing, at all, under l
 
 For each hunk, also check:
 
+- **Blast radius** — state what breaks if the change is wrong, and for whom. Include what `rg` does not show: DB columns, wire formats, layout, and library behavior at the pinned version. Say if it is a one-way door (a rollback cannot undo it: deleted or migrated data, sent messages, a removed public API) or a two-way door. Name the one fact that makes the change safe, and prove it by reading or running code. Check a one-way door hardest.
 - **Atomicity** — do writes that must succeed or fail together actually happen inside one transaction, or one compensating step if they cross services?
 - **Races** — a check-then-act sequence (read a value, decide, then write) that a concurrent request could invalidate between the read and the write.
 - **Idempotency** — a write triggered by an externally-retriable event (HTTP request, queue message) that is not safe to apply twice.

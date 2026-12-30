@@ -57,31 +57,7 @@ Test Driven Development is the default workflow. Follow it unless the user expli
 
 Cadence: run the typecheck and the single test you work on often. Run the full suite once per slice. Write only enough code to pass the current test.
 
-#### Good vs Bad Tests
-
-Test behavior through public interfaces, not implementation details:
-
-```ts
-// GOOD - through the public interface
-it("checks user can checkout with valid cart", async () => {
-  cart.add(product);
-  expect((await checkout(cart, paymentMethod)).status).toBe("confirmed");
-});
-
-// BAD - coupled to internals
-test("checkout calls paymentService.process", async () => {
-  expect(mockPayment.process).toHaveBeenCalledWith(cart.total);
-});
-```
-
-Red flags: mocking internal collaborators, testing private methods, verifying via DB queries instead of the interface.
-
-#### Writing Tests
-
-- The public interface is the test surface. Replace old tests that cover the same behavior; do not layer new ones on top.
-- A test name says WHAT the behavior is, not how the code works.
-- One logical assertion per test.
-- Do not assert call counts.
+Before you write or change a test, read [TESTING.md](TESTING.md).
 
 #### Testability
 
@@ -99,54 +75,13 @@ Avoid shallow modules that just pass through. Deletion test: if deleting a modul
 - Can I simplify the parameters?
 - Can I hide more complexity inside?
 
-#### Anti-Pattern: Tautological Tests
-
-A test whose expected value is recomputed the same way the code computes it passes by construction and gives zero confidence. Expected values must come from an independent source of truth, not the implementation's own logic.
-
-```ts
-// BAD - tautological: recomputes the same formula the code uses
-it("calculates total", () => {
-  const items = [
-    { price: 10, qty: 2 },
-    { price: 5, qty: 3 },
-  ];
-  const expected = items.reduce((sum, i) => sum + i.price * i.qty, 0);
-  expect(calculateTotal(items)).toBe(expected);
-});
-
-// GOOD - expected value is an independently known constant
-it("calculates total", () => {
-  const items = [
-    { price: 10, qty: 2 },
-    { price: 5, qty: 3 },
-  ];
-  expect(calculateTotal(items)).toBe(35);
-});
-```
-
-Distinct from implementation-coupling (testing internals) — this is about the _assertion_, not the _access path_.
-
-#### Anti-Pattern: Horizontal Slices
-
-**Never write all tests first, then all implementation.**
-
-```
-WRONG (horizontal):
-  RED:   test1, test2, test3, test4, test5
-  GREEN: impl1, impl2, impl3, impl4, impl5
-
-RIGHT (vertical):
-  RED→GREEN: test1→impl1
-  RED→GREEN: test2→impl2
-  RED→GREEN: test3→impl3
-  ...
-```
-
-Bulk tests guess at behavior before you understand the implementation — they test _shape_, not behavior.
-
 ## Slice Gate
 
 Build one task as one vertical slice. Before you start a slice, the previous slice must have a green test run. After each slice, run the tests, mark its todo done, then start the next. A red test inside the slice (the RED step) is fine.
+
+## Prove It Works
+
+Before you say a task is done, run the changed behavior one time and show the real output. A clean build or a passed type check is not proof. If you cannot run it, say so.
 
 ## Debug Loop
 
@@ -156,7 +91,7 @@ See [RED-FLAGS.md](RED-FLAGS.md) when you feel like skipping a test or a step.
 
 ## Review Hand-Off
 
-After the last todo, load the `code-review` skill in this session and follow it. It launches the lens subagents. Fix findings or report them.
+After the last todo, load the `code-review` skill in this session and follow it. It launches the lens subagents. Fix findings or report them. Skip this if the commit step already reviewed these changes.
 
 ## Pre-Finish Self-Audit
 

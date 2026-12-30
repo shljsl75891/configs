@@ -15,6 +15,7 @@ User asked for a **retrospective**. Goal: suggest changes to the agent **environ
 2. **Digest.** Run `<this skill dir>/digest.sh SESSION.jsonl`. Never read the raw log. Delegate the digest to a `general` subagent. Give it the categories below. It returns findings with evidence.
 3. **Detect targets.** From the digest, list skills and agents the session loaded or used (reads of `skills/*/SKILL.md`, subagent calls). Read those files. They are focus targets.
 4. **Find candidates** in the categories below.
+   For a mistake that happened two or more times, propose the highest fix level that works: (1) change the structure so the mistake is not possible, (2) types, (3) a lint rule whose error names the fix, (4) a test, (5) a written rule, only for judgment calls. For levels 1 to 4, state how to show that the new check fails on the real past mistake.
 5. **Report** ranked by severity. Each item: category, evidence (quote or step), target file, exact fix. Ask the user which to apply.
 
 ## Categories

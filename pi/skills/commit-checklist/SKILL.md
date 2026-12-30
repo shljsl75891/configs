@@ -5,6 +5,13 @@ description: Load before you run git commit or write a commit message.
 
 # Commit Checklist
 
+## Before a commit that contains code
+
+1. Run lint, type check, and tests for the affected parts. Do this also when you commit with `HUSKY=0`, because it skips the hooks. Do not commit while your change makes a check fail. Report other failures.
+2. Load the `code-review` skill and review the staged diff. Skip this if a review already covered these changes and all later edits did not change behavior. Fix or report each finding, stage the fixes, then run the affected checks again.
+
+## Message
+
 - Check for `.cz-config.js` in project root; if exists follow it strictly. Otherwise use: `<type>[(<scope>)]: <description>`
 - Types: `feat, fix, chore, docs, refactor, test, ci, perf, build, style, revert`
 - Scope: top-level dir relative to repo root. If multiple, then comma separated.

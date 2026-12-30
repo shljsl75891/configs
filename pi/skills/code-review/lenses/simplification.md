@@ -16,6 +16,7 @@ Goal: find code that is longer or more complex than it must be. Report the net l
 - **Spaghetti growth** — ad-hoc conditionals, one-off flags, special cases bolted onto unrelated flows; push into a dedicated abstraction or module.
 - **Nesting** — deep conditionals that early returns flatten; inline conditions that need a named predicate; long functions that need private helpers.
 - **Shallow modules** — identity wrappers and pass-through layers that add indirection only. Recommend a deeper module or merging modules when it hides more behind a smaller interface. Do not demand abstractions that do not pay for themselves.
+- **Needless defense** — a null check, fallback, or `try/catch` on a trusted path where the types or the caller already guarantee the value. Never flag validation at a trust boundary or error handling that prevents data loss.
 - **Single-use abstraction** — interface, parameter, or flag with one use; code added "for later".
 - **Dead code** — unused variables, imports, functions, types, exports; unreachable paths; commented-out code. Confirm removal is safe first.
 - **Duplication** — copy-pasted blocks; extract to the right layer.

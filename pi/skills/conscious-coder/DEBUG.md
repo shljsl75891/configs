@@ -31,6 +31,8 @@ Write the test at a correct seam before the fix. It must fail without the fix (P
 
 Fix the cause, not the symptom. Find all callers. Fix the shared path once.
 
+If two fixes that share one assumption fail, stop. Write the assumption down and test it before a third fix.
+
 ## 7. Verify and clean up
 
 - Re-run the original loop from step 1. It must pass.
